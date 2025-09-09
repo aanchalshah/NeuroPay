@@ -1,0 +1,4993 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeuroPay - Inclusive Digital Payments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=OpenDyslexic:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ===== CSS VARIABLES & RESET ===== */
+      :root {
+        /* Base Colors */
+        --primary-blue: #2563eb;
+        --primary-blue-dark: #1d4ed8;
+        --success-green: #059669;
+        --warning-orange: #d97706;
+        --error-red: #dc2626;
+        --neutral-50: #f9fafb;
+        --neutral-100: #f3f4f6;
+        --neutral-200: #e5e7eb;
+        --neutral-300: #d1d5db;
+        --neutral-400: #9ca3af;
+        --neutral-500: #6b7280;
+        --neutral-600: #4b5563;
+        --neutral-700: #374151;
+        --neutral-800: #1f2937;
+        --neutral-900: #111827;
+
+        /* Typography */
+        --font-family-base: "Inter", system-ui, -apple-system, sans-serif;
+        --font-family-dyslexic: "OpenDyslexic", monospace;
+        --font-size-xs: 0.75rem;
+        --font-size-sm: 0.875rem;
+        --font-size-base: 1rem;
+        --font-size-lg: 1.125rem;
+        --font-size-xl: 1.25rem;
+        --font-size-2xl: 1.5rem;
+        --font-size-3xl: 1.875rem;
+        --font-size-4xl: 2.25rem;
+
+        /* Spacing */
+        --space-1: 0.25rem;
+        --space-2: 0.5rem;
+        --space-3: 0.75rem;
+        --space-4: 1rem;
+        --space-5: 1.25rem;
+        --space-6: 1.5rem;
+        --space-8: 2rem;
+        --space-10: 2.5rem;
+        --space-12: 3rem;
+        --space-16: 4rem;
+
+        /* Shadows */
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1),
+          0 2px 4px -2px rgb(0 0 0 / 0.1);
+        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+          0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+        /* Border Radius */
+        --radius-sm: 0.375rem;
+        --radius-md: 0.5rem;
+        --radius-lg: 0.75rem;
+        --radius-xl: 1rem;
+
+        /* Transitions */
+        --transition-fast: 150ms ease-in-out;
+        --transition-normal: 250ms ease-in-out;
+        --transition-slow: 350ms ease-in-out;
+      }
+
+      /* Profile-specific color schemes */
+      .profile-adhd {
+        --primary-color: #8b5cf6;
+        --primary-dark: #7c3aed;
+        --accent-color: #06b6d4;
+        --bg-primary: #faf5ff;
+        --bg-secondary: #f3e8ff;
+      }
+
+      .profile-dyslexia {
+        --primary-color: #059669;
+        --primary-dark: #047857;
+        --accent-color: #dc2626;
+        --bg-primary: #ecfdf5;
+        --bg-secondary: #d1fae5;
+      }
+
+      .profile-autism {
+        --primary-color: #0891b2;
+        --primary-dark: #0e7490;
+        --accent-color: #64748b;
+        --bg-primary: #f0f9ff;
+        --bg-secondary: #e0f2fe;
+      }
+
+      .profile-elderly {
+        --primary-color: #dc2626;
+        --primary-dark: #b91c1c;
+        --accent-color: #059669;
+        --bg-primary: #fef2f2;
+        --bg-secondary: #fee2e2;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: var(--font-family-base);
+        line-height: 1.6;
+        color: var(--neutral-800);
+        background-color: var(--neutral-50);
+        transition: all var(--transition-normal);
+      }
+
+      /* ===== ACCESSIBILITY FEATURES ===== */
+      .dyslexic-font {
+        font-family: var(--font-family-dyslexic);
+        letter-spacing: 0.05em;
+      }
+
+      .large-text {
+        font-size: 1.25em;
+      }
+
+      .extra-large-text {
+        font-size: 1.5em;
+      }
+
+      .high-contrast {
+        --neutral-800: #000000;
+        --neutral-50: #ffffff;
+        filter: contrast(1.2);
+      }
+
+      .reduced-motion * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .profile-autism * {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* ===== FOCUS STATES ===== */
+      *:focus {
+        outline: 3px solid var(--primary-blue);
+        outline-offset: 2px;
+      }
+
+      .btn:focus {
+        outline: 3px solid var(--primary-blue);
+        outline-offset: 2px;
+        transform: translateY(-1px);
+      }
+
+      /* ===== LAYOUT COMPONENTS ===== */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 var(--space-4);
+      }
+
+      .screen {
+        display: none;
+        min-height: 100vh;
+        padding: var(--space-4) 0;
+      }
+
+      .screen.active {
+        display: block;
+      }
+
+      .card {
+        background: white;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        padding: var(--space-6);
+        margin-bottom: var(--space-6);
+        border: 1px solid var(--neutral-200);
+        transition: all var(--transition-normal);
+      }
+
+      .card:hover {
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-2px);
+      }
+
+      /* ===== HEADER ===== */
+      .header {
+        background: white;
+        border-bottom: 1px solid var(--neutral-200);
+        padding: var(--space-4) 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--space-4);
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        font-size: var(--font-size-xl);
+        font-weight: 700;
+        color: var(--primary-blue);
+      }
+
+      .header-controls {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        flex-wrap: wrap;
+      }
+
+      .profile-badge {
+        background: var(--primary-color, var(--primary-blue));
+        color: white;
+        padding: var(--space-1) var(--space-3);
+        border-radius: var(--radius-md);
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+      }
+
+      /* ===== BUTTONS ===== */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-2);
+        padding: var(--space-3) var(--space-6);
+        border: none;
+        border-radius: var(--radius-md);
+        font-size: var(--font-size-base);
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        min-height: 44px;
+      }
+
+      .btn-primary {
+        background: var(--primary-color, var(--primary-blue));
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-dark, var(--primary-blue-dark));
+        transform: translateY(-1px);
+      }
+
+      .btn-secondary {
+        background: var(--neutral-100);
+        color: var(--neutral-700);
+        border: 1px solid var(--neutral-300);
+      }
+
+      .btn-secondary:hover {
+        background: var(--neutral-200);
+        transform: translateY(-1px);
+      }
+
+      .btn-large {
+        padding: var(--space-4) var(--space-8);
+        font-size: var(--font-size-lg);
+        min-height: 56px;
+      }
+
+      .btn-extra-large {
+        padding: var(--space-6) var(--space-10);
+        font-size: var(--font-size-xl);
+        min-height: 72px;
+      }
+
+      .btn-block {
+        width: 100%;
+      }
+
+      /* ===== FORM ELEMENTS ===== */
+      .form-group {
+        margin-bottom: var(--space-4);
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: var(--space-2);
+        font-weight: 500;
+        color: var(--neutral-700);
+      }
+
+      .form-input {
+        width: 100%;
+        padding: var(--space-3);
+        border: 1px solid var(--neutral-300);
+        border-radius: var(--radius-md);
+        font-size: var(--font-size-base);
+        transition: all var(--transition-fast);
+        min-height: 44px;
+      }
+
+      .form-input:focus {
+        border-color: var(--primary-color, var(--primary-blue));
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+
+      .form-select {
+        width: 100%;
+        padding: var(--space-3);
+        border: 1px solid var(--neutral-300);
+        border-radius: var(--radius-md);
+        font-size: var(--font-size-base);
+        background: white;
+        cursor: pointer;
+        min-height: 44px;
+      }
+
+      .checkbox-group {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-2);
+      }
+
+      .checkbox {
+        width: 20px;
+        height: 20px;
+        margin-top: 2px;
+      }
+
+      /* ===== PROFILE SELECTION CARDS ===== */
+      .profile-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: var(--space-6);
+        margin: var(--space-8) 0;
+      }
+
+      .profile-card {
+        background: white;
+        border: 2px solid var(--neutral-200);
+        border-radius: var(--radius-xl);
+        padding: var(--space-6);
+        text-align: center;
+        cursor: pointer;
+        transition: all var(--transition-normal);
+        min-height: 200px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .profile-card:hover {
+        border-color: var(--primary-blue);
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .profile-card.selected {
+        border-color: var(--primary-blue);
+        background: var(--bg-primary, #eff6ff);
+      }
+
+      .profile-icon {
+        font-size: 3rem;
+        margin-bottom: var(--space-4);
+      }
+
+      .profile-title {
+        font-size: var(--font-size-xl);
+        font-weight: 600;
+        margin-bottom: var(--space-2);
+        color: var(--neutral-800);
+      }
+
+      .profile-description {
+        color: var(--neutral-600);
+        font-size: var(--font-size-sm);
+      }
+
+      /* ===== DASHBOARD CARDS ===== */
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: var(--space-6);
+        margin: var(--space-8) 0;
+      }
+
+      .action-card {
+        background: white;
+        border-radius: var(--radius-xl);
+        padding: var(--space-8);
+        text-align: center;
+        cursor: pointer;
+        transition: all var(--transition-normal);
+        border: 2px solid var(--neutral-200);
+        min-height: 180px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .action-card:hover {
+        border-color: var(--primary-color, var(--primary-blue));
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .action-icon {
+        font-size: 3rem;
+        margin-bottom: var(--space-4);
+        color: var(--primary-color, var(--primary-blue));
+      }
+
+      .action-title {
+        font-size: var(--font-size-xl);
+        font-weight: 600;
+        margin-bottom: var(--space-2);
+      }
+
+      /* ===== PROGRESS BAR ===== */
+      .progress-container {
+        background: var(--neutral-200);
+        border-radius: var(--radius-md);
+        height: 8px;
+        margin: var(--space-6) 0;
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        background: var(--primary-color, var(--primary-blue));
+        height: 100%;
+        border-radius: var(--radius-md);
+        transition: width var(--transition-normal);
+      }
+
+      .progress-text {
+        text-align: center;
+        margin-top: var(--space-2);
+        font-size: var(--font-size-sm);
+        color: var(--neutral-600);
+      }
+
+      /* ===== STEP NAVIGATION ===== */
+      .step-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: var(--space-8);
+        gap: var(--space-4);
+      }
+
+      /* ===== ACCESSIBILITY FEATURES ===== */
+      .read-aloud-btn {
+        background: var(--neutral-100);
+        border: 1px solid var(--neutral-300);
+        border-radius: var(--radius-sm);
+        padding: var(--space-1) var(--space-2);
+        font-size: var(--font-size-xs);
+        cursor: pointer;
+        margin-left: var(--space-2);
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1);
+      }
+
+      .read-aloud-btn:hover {
+        background: var(--neutral-200);
+      }
+
+      .focus-mode-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 1000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .focus-mode-overlay.active {
+        display: flex;
+      }
+
+      .focus-content {
+        background: white;
+        border-radius: var(--radius-xl);
+        padding: var(--space-8);
+        max-width: 500px;
+        width: 90%;
+        text-align: center;
+      }
+
+      /* ===== GUIDED MODE ===== */
+      .guided-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 999;
+        display: none;
+      }
+
+      .guided-overlay.active {
+        display: block;
+      }
+
+      .guided-tooltip {
+        position: absolute;
+        background: white;
+        border-radius: var(--radius-lg);
+        padding: var(--space-4);
+        box-shadow: var(--shadow-lg);
+        max-width: 300px;
+        border: 2px solid var(--primary-color, var(--primary-blue));
+      }
+
+      /* ===== UTILITY CLASSES ===== */
+      .text-center {
+        text-align: center;
+      }
+      .text-left {
+        text-align: left;
+      }
+      .text-right {
+        text-align: right;
+      }
+
+      .mb-2 {
+        margin-bottom: var(--space-2);
+      }
+      .mb-4 {
+        margin-bottom: var(--space-4);
+      }
+      .mb-6 {
+        margin-bottom: var(--space-6);
+      }
+      .mb-8 {
+        margin-bottom: var(--space-8);
+      }
+
+      .mt-2 {
+        margin-top: var(--space-2);
+      }
+      .mt-4 {
+        margin-top: var(--space-4);
+      }
+      .mt-6 {
+        margin-top: var(--space-6);
+      }
+      .mt-8 {
+        margin-top: var(--space-8);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+      .visible {
+        display: block !important;
+      }
+
+      /* ===== RESPONSIVE DESIGN ===== */
+      @media (max-width: 768px) {
+        .container {
+          padding: 0 var(--space-3);
+        }
+
+        .profile-grid {
+          grid-template-columns: 1fr;
+          gap: var(--space-4);
+        }
+
+        .dashboard-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: var(--space-4);
+        }
+
+        .header-content {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .step-nav {
+          flex-direction: column;
+          gap: var(--space-3);
+        }
+      }
+
+      /* ===== PROFILE-SPECIFIC ADJUSTMENTS ===== */
+      .profile-adhd .action-card {
+        min-height: 120px;
+      }
+
+      .profile-adhd .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .profile-dyslexia .form-label::before {
+        content: "📝 ";
+      }
+
+      .profile-autism .card {
+        border: 2px solid var(--neutral-300);
+      }
+
+      .profile-elderly .btn {
+        min-height: 60px;
+        font-size: var(--font-size-lg);
+      }
+
+      .profile-elderly .form-input {
+        min-height: 56px;
+        font-size: var(--font-size-lg);
+      }
+
+      /* ===== ANIMATIONS ===== */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+
+      .fade-in {
+        animation: fadeIn 0.5s ease-out;
+      }
+
+      .slide-in {
+        animation: slideIn 0.3s ease-out;
+      }
+
+      /* ===== TRANSACTION STYLES ===== */
+      .transaction-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: var(--space-4);
+        border-bottom: 1px solid var(--neutral-200);
+      }
+
+      .transaction-item:last-child {
+        border-bottom: none;
+      }
+
+      .transaction-item:nth-child(even) {
+        background: var(--neutral-50);
+      }
+
+      .balance-display {
+        font-size: var(--font-size-4xl);
+        font-weight: 700;
+        color: var(--primary-color, var(--primary-blue));
+        text-align: center;
+        margin: var(--space-8) 0;
+      }
+
+      /* ===== SETTINGS PANEL ===== */
+      .settings-panel {
+        position: fixed;
+        top: 0;
+        right: -400px;
+        width: 400px;
+        height: 100vh;
+        background: white;
+        box-shadow: var(--shadow-lg);
+        transition: right var(--transition-normal);
+        z-index: 200;
+        overflow-y: auto;
+        padding: var(--space-6);
+      }
+
+      .settings-panel.open {
+        right: 0;
+      }
+
+      .settings-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 199;
+        display: none;
+      }
+
+      .settings-overlay.active {
+        display: block;
+      }
+
+      /* ===== ERROR STATES ===== */
+      .error {
+        color: var(--error-red);
+        font-size: var(--font-size-sm);
+        margin-top: var(--space-1);
+      }
+
+      .form-input.error {
+        border-color: var(--error-red);
+      }
+
+      /* ===== SUCCESS STATES ===== */
+      .success {
+        color: var(--success-green);
+        font-size: var(--font-size-sm);
+        margin-top: var(--space-1);
+      }
+
+      .alert {
+        padding: var(--space-4);
+        border-radius: var(--radius-md);
+        margin-bottom: var(--space-4);
+      }
+
+      .alert-success {
+        background: #d1fae5;
+        border: 1px solid #059669;
+        color: #047857;
+      }
+
+      .alert-warning {
+        background: #fef3c7;
+        border: 1px solid #d97706;
+        color: #92400e;
+      }
+
+      .alert-error {
+        background: #fee2e2;
+        border: 1px solid #dc2626;
+        color: #b91c1c;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <span>💳</span>
+            <span>NeuroPay</span>
+          </div>
+          <div class="header-controls">
+            <div id="profileBadge" class="profile-badge hidden">Standard</div>
+            <select
+              id="languageSelect"
+              class="form-select hidden"
+              style="width: auto"
+            >
+              <option value="en">English</option>
+              <option value="hi">हिंदी</option>
+              <option value="ta">தமிழ்</option>
+            </select>
+            <button
+              id="narrationToggle"
+              class="btn btn-secondary hidden"
+              aria-label="Toggle narration"
+            >
+              🔊 Narration
+            </button>
+            <button
+              id="focusModeToggle"
+              class="btn btn-secondary hidden"
+              aria-label="Toggle focus mode"
+            >
+              🎯 Focus
+            </button>
+            <button
+              id="settingsBtn"
+              class="btn btn-secondary hidden"
+              aria-label="Open settings"
+            >
+              ⚙️ Settings
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== LANDING SCREEN ===== -->
+    <div id="landingScreen" class="screen active">
+      <div class="container">
+        <div class="text-center mb-8">
+          <h1
+            style="
+              font-size: var(--font-size-4xl);
+              font-weight: 700;
+              margin-bottom: var(--space-4);
+              color: var(--primary-blue);
+            "
+          >
+            Welcome to NeuroPay
+          </h1>
+          <p
+            style="
+              font-size: var(--font-size-lg);
+              color: var(--neutral-600);
+              max-width: 600px;
+              margin: 0 auto;
+            "
+          >
+            Inclusive digital payments designed for everyone. This app supports
+            ADHD, Dyslexia, Autism, and Elderly-friendly modes.
+          </p>
+        </div>
+
+        <div
+          style="
+            display: flex;
+            gap: var(--space-4);
+            justify-content: center;
+            flex-wrap: wrap;
+          "
+        >
+          <button id="getStartedBtn" class="btn btn-primary btn-large">
+            🚀 Get Started
+          </button>
+          <button id="loginBtn" class="btn btn-secondary btn-large">
+            🔑 Log In
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ONBOARDING SCREENS ===== -->
+
+    <!-- Step 1: Account Creation -->
+    <div id="step1Screen" class="screen">
+      <div class="container">
+        <div class="card" style="max-width: 600px; margin: 0 auto">
+          <div id="progressContainer">
+            <div class="progress-container">
+              <div class="progress-bar" style="width: 16.67%"></div>
+            </div>
+            <div class="progress-text">Step 1 of 6: Account Creation</div>
+          </div>
+
+          <h2
+            class="text-center mb-6"
+            style="font-size: var(--font-size-2xl); font-weight: 600"
+          >
+            Create Your Account
+          </h2>
+
+          <form id="accountForm">
+            <div class="form-group">
+              <label for="fullName" class="form-label">
+                Full Name
+                <button
+                  type="button"
+                  class="read-aloud-btn hidden"
+                  data-text="Full Name"
+                >
+                  🔊
+                </button>
+              </label>
+              <input
+                type="text"
+                id="fullName"
+                class="form-input"
+                required
+                aria-describedby="fullNameError"
+              />
+              <div id="fullNameError" class="error hidden"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="dob" class="form-label">
+                Date of Birth
+                <button
+                  type="button"
+                  class="read-aloud-btn hidden"
+                  data-text="Date of Birth"
+                >
+                  🔊
+                </button>
+              </label>
+              <input
+                type="date"
+                id="dob"
+                class="form-input"
+                required
+                aria-describedby="dobError"
+              />
+              <div id="dobError" class="error hidden"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="form-label">
+                Email Address
+                <button
+                  type="button"
+                  class="read-aloud-btn hidden"
+                  data-text="Email Address"
+                >
+                  🔊
+                </button>
+              </label>
+              <input
+                type="email"
+                id="email"
+                class="form-input"
+                required
+                aria-describedby="emailError"
+              />
+              <div id="emailError" class="error hidden"></div>
+              <div id="emailSuccess" class="success hidden">
+                ✅ Email verified
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="mobile" class="form-label">
+                Mobile Number
+                <button
+                  type="button"
+                  class="read-aloud-btn hidden"
+                  data-text="Mobile Number"
+                >
+                  🔊
+                </button>
+              </label>
+              <input
+                type="tel"
+                id="mobile"
+                class="form-input"
+                required
+                aria-describedby="mobileError"
+              />
+              <div id="mobileError" class="error hidden"></div>
+              <div id="mobileSuccess" class="success hidden">
+                ✅ OTP verified
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="password" class="form-label">
+                Password
+                <button
+                  type="button"
+                  class="read-aloud-btn hidden"
+                  data-text="Password"
+                >
+                  🔊
+                </button>
+              </label>
+              <div style="position: relative">
+                <input
+                  type="password"
+                  id="password"
+                  class="form-input"
+                  required
+                  aria-describedby="passwordError passwordStrength"
+                />
+                <button
+                  type="button"
+                  id="togglePassword"
+                  style="
+                    position: absolute;
+                    right: 12px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    background: none;
+                    border: none;
+                    cursor: pointer;
+                  "
+                >
+                  👁️
+                </button>
+              </div>
+              <div
+                id="passwordStrength"
+                class="mt-2"
+                style="font-size: var(--font-size-sm)"
+              ></div>
+              <div id="passwordError" class="error hidden"></div>
+            </div>
+
+            <div class="form-group">
+              <div class="checkbox-group">
+                <input
+                  type="checkbox"
+                  id="agreeTerms"
+                  class="checkbox"
+                  required
+                />
+                <label for="agreeTerms" style="font-size: var(--font-size-sm)">
+                  I agree to the
+                  <a href="#" style="color: var(--primary-blue)"
+                    >Terms & Privacy Policy</a
+                  >
+                  <button
+                    type="button"
+                    class="read-aloud-btn hidden"
+                    data-text="I agree to the Terms and Privacy Policy"
+                  >
+                    🔊
+                  </button>
+                </label>
+              </div>
+            </div>
+          </form>
+
+          <div class="step-nav">
+            <button id="backToLanding" class="btn btn-secondary">← Back</button>
+            <button id="nextToStep2" class="btn btn-primary">
+              Next: Identity →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Identity Verification -->
+    <div id="step2Screen" class="screen">
+      <div class="container">
+        <div class="card" style="max-width: 600px; margin: 0 auto">
+          <div class="progress-container">
+            <div class="progress-bar" style="width: 33.33%"></div>
+          </div>
+          <div class="progress-text">Step 2 of 6: Identity Verification</div>
+
+          <h2
+            class="text-center mb-6"
+            style="font-size: var(--font-size-2xl); font-weight: 600"
+          >
+            Verify Your Identity
+          </h2>
+
+          <form id="kycForm">
+            <div class="form-group">
+              <label for="idType" class="form-label">
+                ID Document Type
+                <button
+                  type="button"
+                  class="read-aloud-btn hidden"
+                  data-text="ID Document Type"
+                >
+                  🔊
+                </button>
+              </label>
+              <select id="idType" class="form-select" required>
+                <option value="">Select ID Type</option>
+                <option value="aadhaar">Aadhaar Card</option>
+                <option value="pan">PAN Card</option>
+                <option value="passport">Passport</option>
+                <option value="license">Driving License</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="idNumber" class="form-label">
+                ID Number
+                <button
+                  type="button"
+                  class="read-aloud-btn hidden"
+                  data-text="ID Number"
+                >
+                  🔊
+                </button>
+              </label>
+              <input
+                type="text"
+                id="idNumber"
+                class="form-input"
+                required
+                placeholder="Enter your ID number"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="documentUpload" class="form-label">
+                Upload Document
+                <button
+                  type="button"
+                  class="read-aloud-btn hidden"
+                  data-text="Upload Document"
+                >
+                  🔊
+                </button>
+              </label>
+              <input
+                type="file"
+                id="documentUpload"
+                class="form-input"
+                accept="image/*,.pdf"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="selfieUpload" class="form-label">
+                Selfie (Optional)
+                <button
+                  type="button"
+                  class="read-aloud-btn hidden"
+                  data-text="Selfie Optional"
+                >
+                  🔊
+                </button>
+              </label>
+              <input
+                type="file"
+                id="selfieUpload"
+                class="form-input"
+                accept="image/*"
+              />
+              <p
+                style="
+                  font-size: var(--font-size-sm);
+                  color: var(--neutral-600);
+                  margin-top: var(--space-1);
+                "
+              >
+                For enhanced security verification
+              </p>
+            </div>
+          </form>
+
+          <div class="step-nav">
+            <button id="backToStep1" class="btn btn-secondary">← Back</button>
+            <button id="nextToStep3" class="btn btn-primary">
+              Next: Banking →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Bank/Wallet Linking -->
+    <div id="step3Screen" class="screen">
+      <div class="container">
+        <div class="card" style="max-width: 600px; margin: 0 auto">
+          <div class="progress-container">
+            <div class="progress-bar" style="width: 50%"></div>
+          </div>
+          <div class="progress-text">Step 3 of 6: Banking Setup</div>
+
+          <h2
+            class="text-center mb-6"
+            style="font-size: var(--font-size-2xl); font-weight: 600"
+          >
+            Link Your Bank Account
+          </h2>
+
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+              gap: var(--space-4);
+              margin-bottom: var(--space-6);
+            "
+          >
+            <button id="linkBankBtn" class="btn btn-primary btn-large">
+              🏦 Link Bank Account
+            </button>
+            <button id="useWalletBtn" class="btn btn-secondary btn-large">
+              💰 Use Built-in Wallet
+            </button>
+          </div>
+
+          <form id="bankForm" class="hidden">
+            <div class="form-group">
+              <label for="bankName" class="form-label">
+                Bank Name
+                <button
+                  type="button"
+                  class="read-aloud-btn hidden"
+                  data-text="Bank Name"
+                >
+                  🔊
+                </button>
+              </label>
+              <select id="bankName" class="form-select">
+                <option value="">Select Your Bank</option>
+                <option value="sbi">State Bank of India</option>
+                <option value="hdfc">HDFC Bank</option>
+                <option value="icici">ICICI Bank</option>
+                <option value="axis">Axis Bank</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="accountNumber" class="form-label">
+                Account Number
+                <button
+                  type="button"
+                  class="read-aloud-btn hidden"
+                  data-text="Account Number"
+                >
+                  🔊
+                </button>
+              </label>
+              <input
+                type="text"
+                id="accountNumber"
+                class="form-input"
+                placeholder="Enter account number"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="ifscCode" class="form-label">
+                IFSC Code
+                <button
+                  type="button"
+                  class="read-aloud-btn hidden"
+                  data-text="IFSC Code"
+                >
+                  🔊
+                </button>
+              </label>
+              <input
+                type="text"
+                id="ifscCode"
+                class="form-input"
+                placeholder="e.g., SBIN0001234"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="upiId" class="form-label">
+                UPI ID (Optional)
+                <button
+                  type="button"
+                  class="read-aloud-btn hidden"
+                  data-text="UPI ID Optional"
+                >
+                  🔊
+                </button>
+              </label>
+              <input
+                type="text"
+                id="upiId"
+                class="form-input"
+                placeholder="yourname@bankname"
+              />
+            </div>
+          </form>
+
+          <div id="walletInfo" class="alert alert-success hidden">
+            <h3>✅ Built-in Wallet Selected</h3>
+            <p>
+              You can add money to your NeuroPay wallet and start transacting
+              immediately.
+            </p>
+          </div>
+
+          <div class="step-nav">
+            <button id="backToStep2" class="btn btn-secondary">← Back</button>
+            <button id="nextToStep4" class="btn btn-primary">
+              Next: Security →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4: Security Setup -->
+    <div id="step4Screen" class="screen">
+      <div class="container">
+        <div class="card" style="max-width: 600px; margin: 0 auto">
+          <div class="progress-container">
+            <div class="progress-bar" style="width: 66.67%"></div>
+          </div>
+          <div class="progress-text">Step 4 of 6: Security Setup</div>
+
+          <h2
+            class="text-center mb-6"
+            style="font-size: var(--font-size-2xl); font-weight: 600"
+          >
+            Secure Your Account
+          </h2>
+
+          <form id="securityForm">
+            <div class="form-group">
+              <label for="transactionPin" class="form-label">
+                Transaction PIN (4 digits)
+                <button
+                  type="button"
+                  class="read-aloud-btn hidden"
+                  data-text="Transaction PIN 4 digits"
+                >
+                  🔊
+                </button>
+              </label>
+              <input
+                type="password"
+                id="transactionPin"
+                class="form-input"
+                maxlength="4"
+                pattern="[0-9]{4}"
+                placeholder="Enter 4-digit PIN"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPin" class="form-label">
+                Confirm PIN
+                <button
+                  type="button"
+                  class="read-aloud-btn hidden"
+                  data-text="Confirm PIN"
+                >
+                  🔊
+                </button>
+              </label>
+              <input
+                type="password"
+                id="confirmPin"
+                class="form-input"
+                maxlength="4"
+                pattern="[0-9]{4}"
+                placeholder="Re-enter PIN"
+              />
+            </div>
+
+            <div class="form-group">
+              <div class="checkbox-group">
+                <input type="checkbox" id="enableBiometric" class="checkbox" />
+                <label for="enableBiometric">
+                  Enable Biometric Authentication
+                  <button
+                    type="button"
+                    class="read-aloud-btn hidden"
+                    data-text="Enable Biometric Authentication"
+                  >
+                    🔊
+                  </button>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="twoFactorMethod" class="form-label">
+                Two-Factor Authentication
+                <button
+                  type="button"
+                  class="read-aloud-btn hidden"
+                  data-text="Two-Factor Authentication"
+                >
+                  🔊
+                </button>
+              </label>
+              <select id="twoFactorMethod" class="form-select">
+                <option value="sms">SMS</option>
+                <option value="email">Email</option>
+                <option value="app">Authenticator App</option>
+                <option value="none">Disable 2FA</option>
+              </select>
+            </div>
+          </form>
+
+          <div class="step-nav">
+            <button id="backToStep3" class="btn btn-secondary">← Back</button>
+            <button id="nextToStep5" class="btn btn-primary">
+              Next: Personalization →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5: Profile Personalization -->
+    <div id="step5Screen" class="screen">
+      <div class="container">
+        <div class="card" style="max-width: 800px; margin: 0 auto">
+          <div class="progress-container">
+            <div class="progress-bar" style="width: 83.33%"></div>
+          </div>
+          <div class="progress-text">Step 5 of 6: Personalization</div>
+
+          <h2
+            class="text-center mb-6"
+            style="font-size: var(--font-size-2xl); font-weight: 600"
+          >
+            Personalize Your Experience
+          </h2>
+
+          <div class="form-group">
+            <label class="form-label">
+              Choose Your Accessibility Profile
+              <button
+                type="button"
+                class="read-aloud-btn hidden"
+                data-text="Choose Your Accessibility Profile"
+              >
+                🔊
+              </button>
+            </label>
+            <p style="color: var(--neutral-600); margin-bottom: var(--space-4)">
+              Select the profile that best matches your needs. You can change
+              this later in Settings.
+            </p>
+          </div>
+
+          <div class="profile-grid">
+            <div
+              class="profile-card"
+              data-profile="adhd"
+              tabindex="0"
+              role="button"
+              aria-label="Select ADHD profile"
+            >
+              <div class="profile-icon">🎯</div>
+              <h3 class="profile-title">ADHD</h3>
+              <p class="profile-description">
+                Simplified interface, focus mode, progress tracking
+              </p>
+            </div>
+            <div
+              class="profile-card"
+              data-profile="dyslexia"
+              tabindex="0"
+              role="button"
+              aria-label="Select Dyslexia profile"
+            >
+              <div class="profile-icon">📖</div>
+              <h3 class="profile-title">Dyslexia</h3>
+              <p class="profile-description">
+                Dyslexia-friendly fonts, audio support, high contrast
+              </p>
+            </div>
+            <div
+              class="profile-card"
+              data-profile="autism"
+              tabindex="0"
+              role="button"
+              aria-label="Select Autism profile"
+            >
+              <div class="profile-icon">🧩</div>
+              <h3 class="profile-title">Autism/ASD</h3>
+              <p class="profile-description">
+                Calm design, guided mode, predictable layouts
+              </p>
+            </div>
+            <div
+              class="profile-card"
+              data-profile="elderly"
+              tabindex="0"
+              role="button"
+              aria-label="Select Elderly profile"
+            >
+              <div class="profile-icon">👴</div>
+              <h3 class="profile-title">Elderly Users</h3>
+              <p class="profile-description">
+                Large text, voice narration, multilingual support
+              </p>
+            </div>
+            <div
+              class="profile-card"
+              data-profile="standard"
+              tabindex="0"
+              role="button"
+              aria-label="Select Standard profile"
+            >
+              <div class="profile-icon">⚡</div>
+              <h3 class="profile-title">Standard Mode</h3>
+              <p class="profile-description">
+                Default interface with all features
+              </p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="preferredLanguage" class="form-label">
+              Preferred Language
+              <button
+                type="button"
+                class="read-aloud-btn hidden"
+                data-text="Preferred Language"
+              >
+                🔊
+              </button>
+            </label>
+            <select id="preferredLanguage" class="form-select">
+              <option value="en">English</option>
+              <option value="hi">हिंदी (Hindi)</option>
+              <option value="ta">தமிழ் (Tamil)</option>
+              <option value="te">తెలుగు (Telugu)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Notification Preferences
+              <button
+                type="button"
+                class="read-aloud-btn hidden"
+                data-text="Notification Preferences"
+              >
+                🔊
+              </button>
+            </label>
+            <div
+              style="display: flex; flex-direction: column; gap: var(--space-2)"
+            >
+              <div class="checkbox-group">
+                <input
+                  type="checkbox"
+                  id="notifySms"
+                  class="checkbox"
+                  checked
+                />
+                <label for="notifySms">SMS Notifications</label>
+              </div>
+              <div class="checkbox-group">
+                <input
+                  type="checkbox"
+                  id="notifyEmail"
+                  class="checkbox"
+                  checked
+                />
+                <label for="notifyEmail">Email Notifications</label>
+              </div>
+              <div class="checkbox-group">
+                <input type="checkbox" id="notifyPush" class="checkbox" />
+                <label for="notifyPush">Push Notifications</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-nav">
+            <button id="backToStep4" class="btn btn-secondary">← Back</button>
+            <button id="nextToStep6" class="btn btn-primary">
+              Next: Confirmation →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 6: Confirmation -->
+    <div id="step6Screen" class="screen">
+      <div class="container">
+        <div class="card" style="max-width: 600px; margin: 0 auto">
+          <div class="progress-container">
+            <div class="progress-bar" style="width: 100%"></div>
+          </div>
+          <div class="progress-text">Step 6 of 6: Confirmation</div>
+
+          <h2
+            class="text-center mb-6"
+            style="font-size: var(--font-size-2xl); font-weight: 600"
+          >
+            Account Setup Complete!
+          </h2>
+
+          <div id="summaryContent">
+            <div class="alert alert-success">
+              <h3>✅ Your NeuroPay account is ready!</h3>
+            </div>
+
+            <div style="display: grid; gap: var(--space-4)">
+              <div><strong>Name:</strong> <span id="summaryName">-</span></div>
+              <div>
+                <strong>Email:</strong> <span id="summaryEmail">-</span>
+              </div>
+              <div>
+                <strong>KYC Status:</strong>
+                <span id="summaryKyc">Pending Verification</span>
+              </div>
+              <div>
+                <strong>Banking:</strong> <span id="summaryBank">-</span>
+              </div>
+              <div>
+                <strong>Security:</strong> <span id="summarySecurity">-</span>
+              </div>
+              <div>
+                <strong>Profile:</strong> <span id="summaryProfile">-</span>
+              </div>
+            </div>
+
+            <div id="profileAdjustments" class="alert alert-warning hidden">
+              <h4>What we adjusted for you:</h4>
+              <ul id="adjustmentsList"></ul>
+            </div>
+          </div>
+
+          <div class="step-nav">
+            <button id="backToStep5" class="btn btn-secondary">← Back</button>
+            <button id="previewProfile" class="btn btn-secondary">
+              Preview Another Profile
+            </button>
+            <button id="goToDashboard" class="btn btn-primary">
+              Go to Dashboard →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- === AUTH SCREENS === -->
+
+    <!-- ===== DASHBOARD SCREEN ===== -->
+    <div id="dashboardScreen" class="screen">
+      <div class="container">
+        <div class="text-center mb-8">
+          <h1
+            style="
+              font-size: var(--font-size-3xl);
+              font-weight: 700;
+              margin-bottom: var(--space-2);
+            "
+          >
+            Welcome to NeuroPay
+          </h1>
+          <p style="color: var(--neutral-600)">
+            Your personalized payment dashboard
+          </p>
+        </div>
+
+        <div class="dashboard-grid">
+          <div
+            class="action-card"
+            data-action="send"
+            tabindex="0"
+            role="button"
+            aria-label="Send Money"
+          >
+            <div class="action-icon">💸</div>
+            <h3 class="action-title">Send Money</h3>
+            <p style="color: var(--neutral-600)">Transfer to contacts or UPI</p>
+          </div>
+          <div
+            class="action-card"
+            data-action="receive"
+            tabindex="0"
+            role="button"
+            aria-label="Receive Money"
+          >
+            <div class="action-icon">📥</div>
+            <h3 class="action-title">Receive</h3>
+            <p style="color: var(--neutral-600)">Generate QR or share UPI</p>
+          </div>
+          <div
+            class="action-card"
+            data-action="balance"
+            tabindex="0"
+            role="button"
+            aria-label="Check Balance"
+          >
+            <div class="action-icon">💰</div>
+            <h3 class="action-title">Check Balance</h3>
+            <p style="color: var(--neutral-600)">View account balance</p>
+          </div>
+          <div
+            class="action-card"
+            data-action="transactions"
+            tabindex="0"
+            role="button"
+            aria-label="Recent Transactions"
+          >
+            <div class="action-icon">📊</div>
+            <h3 class="action-title">Transactions</h3>
+            <p style="color: var(--neutral-600)">View transaction history</p>
+          </div>
+        </div>
+
+        <!-- Help Button for Elderly -->
+        <div
+          id="helpButton"
+          class="hidden"
+          style="position: fixed; bottom: var(--space-6); right: var(--space-6)"
+        >
+          <button
+            class="btn btn-primary btn-large"
+            style="
+              border-radius: 50%;
+              width: 60px;
+              height: 60px;
+              font-size: var(--font-size-xl);
+            "
+          >
+            📞
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TRANSACTION SCREENS ===== -->
+
+    <!-- Send Money Screen -->
+    <div id="sendMoneyScreen" class="screen">
+      <div class="container">
+        <div class="card" style="max-width: 600px; margin: 0 auto">
+          <h2
+            class="text-center mb-6"
+            style="font-size: var(--font-size-2xl); font-weight: 600"
+          >
+            Send Money
+            <button
+              type="button"
+              class="read-aloud-btn hidden"
+              data-text="Send Money"
+            >
+              🔊
+            </button>
+          </h2>
+
+          <div id="sendProgress" class="progress-container hidden">
+            <div class="progress-bar" style="width: 33%"></div>
+          </div>
+          <div id="sendProgressText" class="progress-text hidden">
+            Step 1: Enter Recipient
+          </div>
+
+          <form id="sendMoneyForm">
+            <div class="form-group">
+              <label for="recipient" class="form-label">
+                💸 Recipient (UPI ID or Mobile)
+                <button
+                  type="button"
+                  class="read-aloud-btn hidden"
+                  data-text="Recipient UPI ID or Mobile"
+                >
+                  🔊
+                </button>
+              </label>
+              <input
+                type="text"
+                id="recipient"
+                class="form-input"
+                placeholder="name@upi or +91XXXXXXXXXX"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="amount" class="form-label">
+                💰 Amount (₹)
+                <button
+                  type="button"
+                  class="read-aloud-btn hidden"
+                  data-text="Amount in Rupees"
+                >
+                  🔊
+                </button>
+              </label>
+              <input
+                type="number"
+                id="amount"
+                class="form-input"
+                placeholder="0.00"
+                min="1"
+                max="100000"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="note" class="form-label">
+                📝 Note (Optional)
+                <button
+                  type="button"
+                  class="read-aloud-btn hidden"
+                  data-text="Note Optional"
+                >
+                  🔊
+                </button>
+              </label>
+              <input
+                type="text"
+                id="note"
+                class="form-input"
+                placeholder="Payment for..."
+              />
+            </div>
+
+            <div id="safeModeConfirm" class="alert alert-warning hidden">
+              <h4>⚠️ Safe Mode Confirmation</h4>
+              <p>
+                You are about to send <strong id="confirmAmount">₹0</strong> to
+                <strong id="confirmRecipient">-</strong>
+              </p>
+              <div class="checkbox-group mt-4">
+                <input type="checkbox" id="confirmSend" class="checkbox" />
+                <label for="confirmSend"
+                  >I confirm this transaction is correct</label
+                >
+              </div>
+            </div>
+          </form>
+
+          <div class="step-nav">
+            <button id="backToDashboard" class="btn btn-secondary">
+              ← Back to Dashboard
+            </button>
+            <button id="sendMoneyBtn" class="btn btn-primary">
+              Send Money →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Receive Money Screen -->
+    <div id="receiveMoneyScreen" class="screen">
+      <div class="container">
+        <div class="card" style="max-width: 600px; margin: 0 auto">
+          <h2
+            class="text-center mb-6"
+            style="font-size: var(--font-size-2xl); font-weight: 600"
+          >
+            Receive Money
+            <button
+              type="button"
+              class="read-aloud-btn hidden"
+              data-text="Receive Money"
+            >
+              🔊
+            </button>
+          </h2>
+
+          <div class="text-center">
+            <div
+              id="qrCodeContainer"
+              style="
+                background: var(--neutral-100);
+                border-radius: var(--radius-lg);
+                padding: var(--space-8);
+                margin-bottom: var(--space-6);
+              "
+            >
+              <div style="font-size: 8rem; line-height: 1">📱</div>
+              <p style="margin-top: var(--space-4); color: var(--neutral-600)">
+                QR Code will appear here
+              </p>
+            </div>
+
+            <div
+              style="
+                display: flex;
+                gap: var(--space-4);
+                justify-content: center;
+                flex-wrap: wrap;
+              "
+            >
+              <button id="copyUpiBtn" class="btn btn-secondary">
+                📋 Copy UPI ID
+              </button>
+              <button id="shareQrBtn" class="btn btn-secondary">
+                📤 Share QR
+              </button>
+              <button id="playInstructionBtn" class="btn btn-secondary hidden">
+                🔊 Play Instructions
+              </button>
+            </div>
+
+            <div id="explainExample" class="alert alert-warning hidden mt-6">
+              <h4>💡 How it works:</h4>
+              <p>
+                Show this QR code to the person who wants to send you money.
+                They can scan it with any UPI app like PhonePe, Google Pay, or
+                Paytm.
+              </p>
+            </div>
+          </div>
+
+          <div class="step-nav">
+            <button id="backToDashboardFromReceive" class="btn btn-secondary">
+              ← Back to Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Check Balance Screen -->
+    <div id="balanceScreen" class="screen">
+      <div class="container">
+        <div class="card" style="max-width: 600px; margin: 0 auto">
+          <h2
+            class="text-center mb-6"
+            style="font-size: var(--font-size-2xl); font-weight: 600"
+          >
+            Account Balance
+            <button
+              type="button"
+              class="read-aloud-btn hidden"
+              data-text="Account Balance"
+            >
+              🔊
+            </button>
+          </h2>
+
+          <div class="balance-display">
+            ₹12,345.67
+            <button
+              id="readBalanceBtn"
+              class="btn btn-secondary hidden"
+              style="
+                margin-left: var(--space-4);
+                font-size: var(--font-size-base);
+              "
+            >
+              🔊 Read Aloud
+            </button>
+          </div>
+
+          <div id="balanceBreakdown" class="hidden">
+            <div
+              style="
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: var(--space-4);
+                margin-top: var(--space-6);
+              "
+            >
+              <div class="text-center">
+                <div style="font-size: var(--font-size-lg); font-weight: 600">
+                  ₹10,000
+                </div>
+                <div style="color: var(--neutral-600)">Bank Account</div>
+              </div>
+              <div class="text-center">
+                <div style="font-size: var(--font-size-lg); font-weight: 600">
+                  ₹2,345.67
+                </div>
+                <div style="color: var(--neutral-600)">NeuroPay Wallet</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-nav">
+            <button id="backToDashboardFromBalance" class="btn btn-secondary">
+              ← Back to Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Transactions Screen -->
+    <div id="transactionsScreen" class="screen">
+      <div class="container">
+        <div class="card" style="max-width: 800px; margin: 0 auto">
+          <h2
+            class="text-center mb-6"
+            style="font-size: var(--font-size-2xl); font-weight: 600"
+          >
+            Recent Transactions
+            <button
+              type="button"
+              class="read-aloud-btn hidden"
+              data-text="Recent Transactions"
+            >
+              🔊
+            </button>
+          </h2>
+
+          <div id="transactionFilters" class="hidden mb-6">
+            <div
+              style="
+                display: flex;
+                gap: var(--space-4);
+                justify-content: center;
+                flex-wrap: wrap;
+              "
+            >
+              <button class="btn btn-secondary" data-filter="all">All</button>
+              <button class="btn btn-secondary" data-filter="in">
+                Money In
+              </button>
+              <button class="btn btn-secondary" data-filter="out">
+                Money Out
+              </button>
+            </div>
+          </div>
+
+          <div id="transactionsList">
+            <div class="transaction-item">
+              <div>
+                <div style="font-weight: 600">Sent to John Doe</div>
+                <div
+                  style="
+                    font-size: var(--font-size-sm);
+                    color: var(--neutral-600);
+                  "
+                >
+                  Today, 2:30 PM
+                </div>
+              </div>
+              <div style="font-weight: 600; color: var(--error-red)">-₹500</div>
+              <button
+                type="button"
+                class="read-aloud-btn hidden"
+                data-text="Sent 500 rupees to John Doe today at 2:30 PM"
+              >
+                🔊
+              </button>
+            </div>
+            <div class="transaction-item">
+              <div>
+                <div style="font-weight: 600">Received from Jane Smith</div>
+                <div
+                  style="
+                    font-size: var(--font-size-sm);
+                    color: var(--neutral-600);
+                  "
+                >
+                  Yesterday, 11:15 AM
+                </div>
+              </div>
+              <div style="font-weight: 600; color: var(--success-green)">
+                +₹1,200
+              </div>
+              <button
+                type="button"
+                class="read-aloud-btn hidden"
+                data-text="Received 1200 rupees from Jane Smith yesterday at 11:15 AM"
+              >
+                🔊
+              </button>
+            </div>
+            <div class="transaction-item">
+              <div>
+                <div style="font-weight: 600">Bill Payment - Electricity</div>
+                <div
+                  style="
+                    font-size: var(--font-size-sm);
+                    color: var(--neutral-600);
+                  "
+                >
+                  Dec 15, 9:00 AM
+                </div>
+              </div>
+              <div style="font-weight: 600; color: var(--error-red)">
+                -₹2,450
+              </div>
+              <button
+                type="button"
+                class="read-aloud-btn hidden"
+                data-text="Bill payment for electricity 2450 rupees on December 15 at 9 AM"
+              >
+                🔊
+              </button>
+            </div>
+          </div>
+
+          <div id="showMoreContainer" class="text-center mt-6">
+            <button id="showMoreBtn" class="btn btn-secondary">
+              Show More Transactions
+            </button>
+          </div>
+
+          <div class="step-nav">
+            <button
+              id="backToDashboardFromTransactions"
+              class="btn btn-secondary"
+            >
+              ← Back to Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SETTINGS PANEL ===== -->
+    <div id="settingsOverlay" class="settings-overlay"></div>
+    <div id="settingsPanel" class="settings-panel">
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: var(--space-6);
+        "
+      >
+        <h2 style="font-size: var(--font-size-xl); font-weight: 600">
+          Settings
+        </h2>
+        <button
+          id="closeSettings"
+          class="btn btn-secondary"
+          style="padding: var(--space-2)"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label for="settingsProfile" class="form-label"
+          >Accessibility Profile</label
+        >
+        <select id="settingsProfile" class="form-select">
+          <option value="standard">Standard Mode</option>
+          <option value="adhd">ADHD</option>
+          <option value="dyslexia">Dyslexia</option>
+          <option value="autism">Autism/ASD</option>
+          <option value="elderly">Elderly Users</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="settingsLanguage" class="form-label">Language</label>
+        <select id="settingsLanguage" class="form-select">
+          <option value="en">English</option>
+          <option value="hi">हिंदी</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="settingsTextSize" class="form-label">Text Size</label>
+        <select id="settingsTextSize" class="form-select">
+          <option value="normal">Normal</option>
+          <option value="large">Large</option>
+          <option value="extra-large">Extra Large</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <div class="checkbox-group">
+          <input type="checkbox" id="settingsHighContrast" class="checkbox" />
+          <label for="settingsHighContrast">High Contrast Mode</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="checkbox-group">
+          <input type="checkbox" id="settingsNarration" class="checkbox" />
+          <label for="settingsNarration">Enable Narration</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="checkbox-group">
+          <input type="checkbox" id="settingsReducedMotion" class="checkbox" />
+          <label for="settingsReducedMotion">Reduce Motion</label>
+        </div>
+      </div>
+
+      <div style="margin-top: var(--space-8)">
+        <button id="resetToStandard" class="btn btn-secondary btn-block mb-4">
+          Reset to Standard Mode
+        </button>
+        <button id="saveSettings" class="btn btn-primary btn-block">
+          Save Changes
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== FOCUS MODE OVERLAY ===== -->
+    <div id="focusModeOverlay" class="focus-mode-overlay">
+      <div class="focus-content">
+        <h3 style="margin-bottom: var(--space-4)">Focus Mode Active</h3>
+        <p style="margin-bottom: var(--space-6)">
+          Complete your current task without distractions.
+        </p>
+        <button id="exitFocusMode" class="btn btn-primary">
+          Exit Focus Mode
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== GUIDED MODE OVERLAY ===== -->
+    <div id="guidedOverlay" class="guided-overlay">
+      <div id="guidedTooltip" class="guided-tooltip">
+        <h4 id="guidedTitle" style="margin-bottom: var(--space-2)">Step 1</h4>
+        <p id="guidedText">Click here to start your transaction</p>
+        <div
+          style="
+            margin-top: var(--space-4);
+            display: flex;
+            gap: var(--space-2);
+            justify-content: flex-end;
+          "
+        >
+          <button
+            id="guidedSkip"
+            class="btn btn-secondary"
+            style="padding: var(--space-1) var(--space-3)"
+          >
+            Skip
+          </button>
+          <button
+            id="guidedNext"
+            class="btn btn-primary"
+            style="padding: var(--space-1) var(--space-3)"
+          >
+            Next
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ===== GLOBAL STATE MANAGEMENT =====
+      const AppState = {
+        currentScreen: "landing",
+        currentStep: 1,
+        selectedProfile: "standard",
+        language: "en",
+        narrationEnabled: false,
+        focusModeEnabled: false,
+        guidedModeEnabled: false,
+        userData: {},
+        settings: {
+          textSize: "normal",
+          highContrast: false,
+          reducedMotion: false,
+        },
+      };
+
+      // ===== INTERNATIONALIZATION =====
+      const i18n = {
+        en: {
+          welcome: "Welcome to NeuroPay",
+          getStarted: "Get Started",
+          login: "Log In",
+          sendMoney: "Send Money",
+          receive: "Receive",
+          checkBalance: "Check Balance",
+          transactions: "Transactions",
+          settings: "Settings",
+        },
+        hi: {
+          welcome: "न्यूरोपे में आपका स्वागत है",
+          getStarted: "शुरू करें",
+          login: "लॉग इन",
+          sendMoney: "पैसे भेजें",
+          receive: "प्राप्त करें",
+          checkBalance: "बैलेंस चेक करें",
+          transactions: "लेन-देन",
+          settings: "सेटिंग्स",
+        },
+        ta: {
+          welcome: "நியூரோபேக்கு வரவேற்கிறோம்",
+          getStarted: "தொடங்குங்கள்",
+          login: "உள்நுழைய",
+          sendMoney: "பணம் அனுப்பு",
+          receive: "பெறு",
+          checkBalance: "இருப்பு சரிபார்",
+          transactions: "பரிவர்த்தனைகள்",
+          settings: "அமைப்புகள்",
+        },
+      };
+
+      // ===== UTILITY FUNCTIONS =====
+      function $(selector) {
+        return document.querySelector(selector);
+      }
+
+      function $$(selector) {
+        return document.querySelectorAll(selector);
+      }
+
+      function showScreen(screenId) {
+        $$(".screen").forEach((screen) => screen.classList.remove("active"));
+        $(`#${screenId}`).classList.add("active");
+        AppState.currentScreen = screenId;
+
+        // Show/hide header controls based on screen
+        if (screenId === "landingScreen") {
+          $("#profileBadge").classList.add("hidden");
+          $("#settingsBtn").classList.add("hidden");
+        } else {
+          $("#profileBadge").classList.remove("hidden");
+          $("#settingsBtn").classList.remove("hidden");
+        }
+
+        // TODO BACKEND: Track screen navigation
+        console.log("[BACKEND PLACEHOLDER] Track navigation:", screenId);
+      }
+
+      function updateProgress(step, total = 6) {
+        const percentage = (step / total) * 100;
+        $$(".progress-bar").forEach((bar) => {
+          bar.style.width = `${percentage}%`;
+        });
+      }
+
+      function validateForm(formId) {
+        const form = $(`#${formId}`);
+        const inputs = form.querySelectorAll(
+          "input[required], select[required]"
+        );
+        let isValid = true;
+
+        inputs.forEach((input) => {
+          if (!input.value.trim()) {
+            input.classList.add("error");
+            isValid = false;
+          } else {
+            input.classList.remove("error");
+          }
+        });
+
+        return isValid;
+      }
+
+      function showError(elementId, message) {
+        const errorElement = $(`#${elementId}`);
+        errorElement.textContent = message;
+        errorElement.classList.remove("hidden");
+      }
+
+      function hideError(elementId) {
+        const errorElement = $(`#${elementId}`);
+        errorElement.classList.add("hidden");
+      }
+
+      // ===== ACCESSIBILITY FUNCTIONS =====
+      function applyProfile(profileName) {
+        // Remove existing profile classes
+        document.body.classList.remove(
+          "profile-adhd",
+          "profile-dyslexia",
+          "profile-autism",
+          "profile-elderly"
+        );
+
+        // Apply new profile class
+        if (profileName !== "standard") {
+          document.body.classList.add(`profile-${profileName}`);
+        }
+
+        // Update profile badge
+        $("#profileBadge").textContent =
+          profileName.charAt(0).toUpperCase() + profileName.slice(1);
+
+        // Reset all special features
+        $$(".read-aloud-btn").forEach((btn) => btn.classList.add("hidden"));
+        $("#languageSelect").classList.add("hidden");
+        $("#narrationToggle").classList.add("hidden");
+        $("#focusModeToggle").classList.add("hidden");
+        $("#helpButton").classList.add("hidden");
+        $("#sendProgress").classList.add("hidden");
+        $("#transactionFilters").classList.add("hidden");
+        $("#balanceBreakdown").classList.add("hidden");
+        $("#safeModeConfirm").classList.add("hidden");
+        $("#explainExample").classList.add("hidden");
+        $("#showMoreContainer").classList.remove("hidden");
+
+        // Apply profile-specific features
+        switch (profileName) {
+          case "adhd":
+            $("#focusModeToggle").classList.remove("hidden");
+            $("#sendProgress").classList.remove("hidden");
+            // ✅ Keep all dashboard actions visible
+            $$(".action-card").forEach((card) => (card.style.display = "flex"));
+            console.log("[BACKEND PLACEHOLDER] Enable ADHD profile features");
+            break;
+
+          case "dyslexia":
+            document.body.classList.add("dyslexic-font");
+            $$(".read-aloud-btn").forEach((btn) =>
+              btn.classList.remove("hidden")
+            );
+            // TODO BACKEND: Enable dyslexia-specific API endpoints
+            console.log(
+              "[BACKEND PLACEHOLDER] Enable Dyslexia profile features"
+            );
+            break;
+
+          case "autism":
+            document.body.classList.add("reduced-motion");
+            $("#transactionFilters").classList.remove("hidden");
+            $("#safeModeConfirm").classList.remove("hidden");
+            $("#explainExample").classList.remove("hidden");
+            // ✅ Keep all dashboard actions visible
+            $$(".action-card").forEach((card) => (card.style.display = "flex"));
+            console.log("[BACKEND PLACEHOLDER] Enable Autism profile features");
+            break;
+
+          case "elderly":
+            document.body.classList.add("extra-large-text");
+            $$(".read-aloud-btn").forEach((btn) =>
+              btn.classList.remove("hidden")
+            );
+            $("#languageSelect").classList.remove("hidden");
+            $("#narrationToggle").classList.remove("hidden");
+            $("#helpButton").classList.remove("hidden");
+            $("#balanceBreakdown").classList.remove("hidden");
+            $$(".btn").forEach((btn) => btn.classList.add("btn-extra-large"));
+            // ✅ Keep all dashboard actions visible
+            $$(".action-card").forEach((card) => (card.style.display = "flex"));
+            console.log(
+              "[BACKEND PLACEHOLDER] Enable Elderly profile features"
+            );
+            break;
+
+          default:
+            // Standard mode - show all features
+            $$(".action-card").forEach((card) => (card.style.display = "flex"));
+            $$(".btn").forEach((btn) =>
+              btn.classList.remove("btn-extra-large")
+            );
+            break;
+        }
+
+        AppState.selectedProfile = profileName;
+
+        // TODO BACKEND: Save profile preference
+        console.log(
+          "[BACKEND PLACEHOLDER] Save profile preference:",
+          profileName
+        );
+      }
+
+      function toggleNarration() {
+        AppState.narrationEnabled = !AppState.narrationEnabled;
+        $("#narrationToggle").textContent = AppState.narrationEnabled
+          ? "🔇 Narration"
+          : "🔊 Narration";
+
+        // TODO BACKEND: Save narration preference
+        console.log(
+          "[BACKEND PLACEHOLDER] Save narration preference:",
+          AppState.narrationEnabled
+        );
+      }
+
+      function readAloud(text) {
+        if ("speechSynthesis" in window && AppState.narrationEnabled) {
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.rate = 0.8;
+          utterance.pitch = 1;
+          speechSynthesis.speak(utterance);
+        } else {
+          console.log("[PLACEHOLDER] Narrate:", text);
+        }
+      }
+
+      function toggleFocusMode() {
+        AppState.focusModeEnabled = !AppState.focusModeEnabled;
+        const overlay = $("#focusModeOverlay");
+
+        if (AppState.focusModeEnabled) {
+          overlay.classList.add("active");
+        } else {
+          overlay.classList.remove("active");
+        }
+      }
+
+      // ===== EVENT LISTENERS =====
+      document.addEventListener("DOMContentLoaded", function () {
+        // Landing page navigation
+        $("#getStartedBtn").addEventListener("click", () => {
+          showScreen("step1Screen");
+          updateProgress(1);
+        });
+
+        $("#loginBtn").addEventListener("click", () => {
+          // TODO BACKEND: Implement login flow
+          console.log("[BACKEND PLACEHOLDER] Redirect to login");
+          alert(
+            "Login functionality will be implemented with backend integration"
+          );
+        });
+
+        // Step navigation
+        $("#backToLanding").addEventListener("click", () =>
+          showScreen("landingScreen")
+        );
+        $("#nextToStep2").addEventListener("click", () => {
+          if (validateForm("accountForm")) {
+            // TODO BACKEND: Create user account
+            console.log("[BACKEND PLACEHOLDER] Create user account:", {
+              name: $("#fullName").value,
+              email: $("#email").value,
+              mobile: $("#mobile").value,
+              dob: $("#dob").value,
+            });
+
+            showScreen("step2Screen");
+            updateProgress(2);
+          }
+        });
+
+        $("#backToStep1").addEventListener("click", () => {
+          showScreen("step1Screen");
+          updateProgress(1);
+        });
+
+        $("#nextToStep3").addEventListener("click", () => {
+          if (validateForm("kycForm")) {
+            // TODO BACKEND: Submit KYC data
+            console.log("[BACKEND PLACEHOLDER] Submit KYC data:", {
+              idType: $("#idType").value,
+              idNumber: $("#idNumber").value,
+              documents: "uploaded",
+            });
+
+            showScreen("step3Screen");
+            updateProgress(3);
+          }
+        });
+
+        $("#backToStep2").addEventListener("click", () => {
+          showScreen("step2Screen");
+          updateProgress(2);
+        });
+
+        $("#nextToStep4").addEventListener("click", () => {
+          showScreen("step4Screen");
+          updateProgress(4);
+        });
+
+        $("#backToStep3").addEventListener("click", () => {
+          showScreen("step3Screen");
+          updateProgress(3);
+        });
+
+        $("#nextToStep5").addEventListener("click", () => {
+          if (validateForm("securityForm")) {
+            // TODO BACKEND: Save security settings
+            console.log("[BACKEND PLACEHOLDER] Save security settings:", {
+              pin: $("#transactionPin").value,
+              biometric: $("#enableBiometric").checked,
+              twoFactor: $("#twoFactorMethod").value,
+            });
+
+            showScreen("step5Screen");
+            updateProgress(5);
+          }
+        });
+
+        $("#backToStep4").addEventListener("click", () => {
+          showScreen("step4Screen");
+          updateProgress(4);
+        });
+
+        $("#nextToStep6").addEventListener("click", () => {
+          showScreen("step6Screen");
+          updateProgress(6);
+          updateSummary();
+        });
+
+        $("#backToStep5").addEventListener("click", () => {
+          showScreen("step5Screen");
+          updateProgress(5);
+        });
+
+        $("#previewProfile").addEventListener("click", () => {
+          showScreen("step5Screen");
+          updateProgress(5);
+        });
+
+        $("#goToDashboard").addEventListener("click", () => {
+          // TODO BACKEND: Mark onboarding complete
+          console.log("[BACKEND PLACEHOLDER] Mark onboarding complete");
+
+          showScreen("dashboardScreen");
+          applyProfile(AppState.selectedProfile);
+        });
+
+        // Profile selection
+        $$(".profile-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            $$(".profile-card").forEach((c) => c.classList.remove("selected"));
+            card.classList.add("selected");
+            AppState.selectedProfile = card.dataset.profile;
+
+            // Preview the profile immediately
+            applyProfile(AppState.selectedProfile);
+            showProfileAdjustments(AppState.selectedProfile);
+          });
+
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              card.click();
+            }
+          });
+        });
+
+        // Banking options
+        $("#linkBankBtn").addEventListener("click", () => {
+          $("#bankForm").classList.remove("hidden");
+          $("#walletInfo").classList.add("hidden");
+        });
+
+        $("#useWalletBtn").addEventListener("click", () => {
+          $("#bankForm").classList.add("hidden");
+          $("#walletInfo").classList.remove("hidden");
+
+          // TODO BACKEND: Setup wallet account
+          console.log("[BACKEND PLACEHOLDER] Setup wallet account");
+        });
+
+        // Dashboard actions
+        $$(".action-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            const action = card.dataset.action;
+            handleDashboardAction(action);
+          });
+
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              card.click();
+            }
+          });
+        });
+
+        // Settings panel
+        $("#settingsBtn").addEventListener("click", () => {
+          $("#settingsPanel").classList.add("open");
+          $("#settingsOverlay").classList.add("active");
+        });
+
+        $("#closeSettings").addEventListener("click", closeSettings);
+        $("#settingsOverlay").addEventListener("click", closeSettings);
+
+        function closeSettings() {
+          $("#settingsPanel").classList.remove("open");
+          $("#settingsOverlay").classList.remove("active");
+        }
+
+        // Header controls
+        $("#narrationToggle").addEventListener("click", toggleNarration);
+        $("#focusModeToggle").addEventListener("click", toggleFocusMode);
+        $("#exitFocusMode").addEventListener("click", toggleFocusMode);
+
+        // Language selector
+        $("#languageSelect").addEventListener("change", (e) => {
+          AppState.language = e.target.value;
+          updateLanguage();
+
+          // TODO BACKEND: Save language preference
+          console.log(
+            "[BACKEND PLACEHOLDER] Save language preference:",
+            AppState.language
+          );
+        });
+
+        // Read aloud buttons
+        document.addEventListener("click", (e) => {
+          if (e.target.classList.contains("read-aloud-btn")) {
+            const text =
+              e.target.dataset.text ||
+              e.target.previousElementSibling?.textContent ||
+              "";
+            readAloud(text);
+          }
+        });
+
+        // Password toggle
+        $("#togglePassword").addEventListener("click", () => {
+          const passwordInput = $("#password");
+          const type = passwordInput.type === "password" ? "text" : "password";
+          passwordInput.type = type;
+          $("#togglePassword").textContent = type === "password" ? "👁️" : "🙈";
+        });
+
+        // Password strength meter
+        $("#password").addEventListener("input", (e) => {
+          const password = e.target.value;
+          const strength = calculatePasswordStrength(password);
+          updatePasswordStrength(strength);
+        });
+
+        // Form validation
+        $$("input").forEach((input) => {
+          input.addEventListener("blur", () => {
+            validateInput(input);
+          });
+        });
+
+        // Settings form handlers
+        $("#settingsProfile").addEventListener("change", (e) => {
+          applyProfile(e.target.value);
+        });
+
+        $("#saveSettings").addEventListener("click", () => {
+          saveSettings();
+          closeSettings();
+        });
+
+        $("#resetToStandard").addEventListener("click", () => {
+          resetToStandard();
+        });
+
+        // Transaction actions
+        $("#sendMoneyBtn").addEventListener("click", handleSendMoney);
+        $("#backToDashboard").addEventListener("click", () =>
+          showScreen("dashboardScreen")
+        );
+        $("#backToDashboardFromReceive").addEventListener("click", () =>
+          showScreen("dashboardScreen")
+        );
+        $("#backToDashboardFromBalance").addEventListener("click", () =>
+          showScreen("dashboardScreen")
+        );
+        $("#backToDashboardFromTransactions").addEventListener("click", () =>
+          showScreen("dashboardScreen")
+        );
+
+        // Help button for elderly
+        $("#helpButton").addEventListener("click", () => {
+          // TODO BACKEND: Initiate help call
+          console.log("[BACKEND PLACEHOLDER] Initiate help call");
+          alert("Connecting you to customer support...");
+        });
+
+        // Initialize app
+        initializeApp();
+      });
+
+      // ===== CORE FUNCTIONS =====
+      function initializeApp() {
+        // TODO BACKEND: Check if user is logged in
+        console.log("[BACKEND PLACEHOLDER] Check authentication status");
+
+        // TODO BACKEND: Load user preferences
+        console.log("[BACKEND PLACEHOLDER] Load user preferences");
+
+        // Apply default settings
+        applyProfile("standard");
+      }
+
+      function handleDashboardAction(action) {
+        switch (action) {
+          case "send":
+            showScreen("sendMoneyScreen");
+            break;
+          case "receive":
+            showScreen("receiveMoneyScreen");
+            generateReceiveCode();
+            break;
+          case "balance":
+            showScreen("balanceScreen");
+            loadBalance();
+            break;
+          case "transactions":
+            showScreen("transactionsScreen");
+            loadTransactions();
+            break;
+        }
+      }
+
+      function handleSendMoney() {
+        const recipient = $("#recipient").value;
+        const amount = $("#amount").value;
+        const note = $("#note").value;
+
+        if (!recipient || !amount) {
+          alert("Please fill in all required fields");
+          return;
+        }
+
+        // Show confirmation for autism profile
+        if (AppState.selectedProfile === "autism") {
+          $("#confirmAmount").textContent = `₹${amount}`;
+          $("#confirmRecipient").textContent = recipient;
+          $("#safeModeConfirm").classList.remove("hidden");
+
+          if (!$("#confirmSend").checked) {
+            alert("Please confirm the transaction details");
+            return;
+          }
+        }
+
+        // TODO BACKEND: Process payment
+        console.log(
+          `[BACKEND PLACEHOLDER] Process payment via ${AppState.selectedProfile}_API:`,
+          {
+            recipient,
+            amount,
+            note,
+            profile: AppState.selectedProfile,
+          }
+        );
+
+        alert(`Payment of ₹${amount} sent to ${recipient}`);
+        showScreen("dashboardScreen");
+      }
+
+      function generateReceiveCode() {
+        // TODO BACKEND: Generate QR code and UPI link
+        console.log(
+          `[BACKEND PLACEHOLDER] Generate receive code via ${AppState.selectedProfile}_API`
+        );
+
+        $("#copyUpiBtn").addEventListener("click", () => {
+          navigator.clipboard.writeText("user@neuropay");
+          alert("UPI ID copied to clipboard");
+        });
+
+        if (
+          AppState.selectedProfile === "dyslexia" ||
+          AppState.selectedProfile === "elderly"
+        ) {
+          $("#playInstructionBtn").classList.remove("hidden");
+          $("#playInstructionBtn").addEventListener("click", () => {
+            readAloud(
+              "Show this QR code to the person who wants to send you money. They can scan it with any UPI app."
+            );
+          });
+        }
+      }
+
+      function loadBalance() {
+        // TODO BACKEND: Fetch account balance
+        console.log(
+          `[BACKEND PLACEHOLDER] Fetch balance via ${AppState.selectedProfile}_API`
+        );
+
+        if (AppState.selectedProfile === "elderly") {
+          $("#readBalanceBtn").classList.remove("hidden");
+          $("#readBalanceBtn").addEventListener("click", () => {
+            readAloud("Your account balance is 12,345 rupees and 67 paise");
+          });
+        }
+      }
+
+      function loadTransactions() {
+        // TODO BACKEND: Fetch transaction history
+        console.log(
+          `[BACKEND PLACEHOLDER] Fetch transactions via ${AppState.selectedProfile}_API`
+        );
+
+        // ADHD: Show only last 3 transactions
+        if (AppState.selectedProfile === "adhd") {
+          $$(".transaction-item").forEach((item, index) => {
+            if (index >= 3) item.style.display = "none";
+          });
+          $("#showMoreContainer").classList.remove("hidden");
+        }
+
+        // Setup transaction filters for autism profile
+        if (AppState.selectedProfile === "autism") {
+          $$("[data-filter]").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+              const filter = e.target.dataset.filter;
+              filterTransactions(filter);
+            });
+          });
+        }
+      }
+
+      function filterTransactions(filter) {
+        $$(".transaction-item").forEach((item) => {
+          const isIncoming = item.textContent.includes("+₹");
+          const isOutgoing = item.textContent.includes("-₹");
+
+          switch (filter) {
+            case "in":
+              item.style.display = isIncoming ? "flex" : "none";
+              break;
+            case "out":
+              item.style.display = isOutgoing ? "flex" : "none";
+              break;
+            default:
+              item.style.display = "flex";
+          }
+        });
+      }
+
+      function updateSummary() {
+        $("#summaryName").textContent = $("#fullName").value;
+        $("#summaryEmail").textContent = $("#email").value;
+        $("#summaryKyc").textContent = "Pending Verification";
+        $("#summaryBank").textContent = $("#bankName").value
+          ? "Bank Account Linked"
+          : "NeuroPay Wallet";
+        $("#summarySecurity").textContent =
+          "PIN + " + $("#twoFactorMethod").value.toUpperCase();
+        $("#summaryProfile").textContent =
+          AppState.selectedProfile.charAt(0).toUpperCase() +
+          AppState.selectedProfile.slice(1);
+
+        showProfileAdjustments(AppState.selectedProfile);
+      }
+
+      function showProfileAdjustments(profile) {
+        const adjustments = {
+          adhd: [
+            "Simplified interface with max 2 actions per screen",
+            "Progress tracking enabled",
+            "Focus mode available",
+          ],
+          dyslexia: [
+            "Dyslexia-friendly font applied",
+            "Audio support for all text",
+            "High contrast theme",
+          ],
+          autism: [
+            "Calm color palette",
+            "Reduced animations",
+            "Guided mode with confirmations",
+            "Predictable button placement",
+          ],
+          elderly: [
+            "Extra-large text and buttons",
+            "Voice narration enabled",
+            "Language selector in header",
+            "Help button always visible",
+          ],
+          standard: ["All features enabled", "Default interface"],
+        };
+
+        if (profile !== "standard") {
+          $("#profileAdjustments").classList.remove("hidden");
+          const list = $("#adjustmentsList");
+          list.innerHTML = "";
+          adjustments[profile].forEach((adjustment) => {
+            const li = document.createElement("li");
+            li.textContent = adjustment;
+            list.appendChild(li);
+          });
+        } else {
+          $("#profileAdjustments").classList.add("hidden");
+        }
+      }
+
+      function calculatePasswordStrength(password) {
+        let score = 0;
+        if (password.length >= 8) score++;
+        if (/[a-z]/.test(password)) score++;
+        if (/[A-Z]/.test(password)) score++;
+        if (/[0-9]/.test(password)) score++;
+        if (/[^A-Za-z0-9]/.test(password)) score++;
+        return score;
+      }
+
+      function updatePasswordStrength(score) {
+        const strengthElement = $("#passwordStrength");
+        const levels = ["Very Weak", "Weak", "Fair", "Good", "Strong"];
+        const colors = ["#dc2626", "#ea580c", "#d97706", "#059669", "#047857"];
+
+        strengthElement.textContent = `Password Strength: ${
+          levels[score] || "Very Weak"
+        }`;
+        strengthElement.style.color = colors[score] || colors[0];
+      }
+
+      function validateInput(input) {
+        const value = input.value.trim();
+        let isValid = true;
+        let errorMessage = "";
+
+        switch (input.type) {
+          case "email":
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(value)) {
+              isValid = false;
+              errorMessage = "Please enter a valid email address";
+            } else {
+              // TODO BACKEND: Verify email
+              console.log("[BACKEND PLACEHOLDER] Verify email:", value);
+              $("#emailSuccess").classList.remove("hidden");
+            }
+            break;
+
+          case "tel":
+            const phoneRegex = /^[+]?[0-9]{10,15}$/;
+            if (!phoneRegex.test(value.replace(/\s/g, ""))) {
+              isValid = false;
+              errorMessage = "Please enter a valid mobile number";
+            } else {
+              // TODO BACKEND: Send OTP
+              console.log("[BACKEND PLACEHOLDER] Send OTP to:", value);
+              $("#mobileSuccess").classList.remove("hidden");
+            }
+            break;
+
+          case "password":
+            if (value.length < 8) {
+              isValid = false;
+              errorMessage = "Password must be at least 8 characters";
+            }
+            break;
+        }
+
+        const errorElementId = input.id + "Error";
+        if (isValid) {
+          hideError(errorElementId);
+          input.classList.remove("error");
+        } else {
+          showError(errorElementId, errorMessage);
+          input.classList.add("error");
+        }
+
+        return isValid;
+      }
+
+      function updateLanguage() {
+        const strings = i18n[AppState.language] || i18n.en;
+
+        // Update UI text based on selected language
+        // This is a simplified implementation - in production, you'd have comprehensive translation
+        document.title = `${strings.welcome} - NeuroPay`;
+
+        // TODO BACKEND: Save language preference
+        console.log(
+          "[BACKEND PLACEHOLDER] Update UI language:",
+          AppState.language
+        );
+      }
+
+      function saveSettings() {
+        const settings = {
+          profile: $("#settingsProfile").value,
+          language: $("#settingsLanguage").value,
+          textSize: $("#settingsTextSize").value,
+          highContrast: $("#settingsHighContrast").checked,
+          narration: $("#settingsNarration").checked,
+          reducedMotion: $("#settingsReducedMotion").checked,
+        };
+
+        // Apply settings
+        applyProfile(settings.profile);
+        AppState.language = settings.language;
+        AppState.narrationEnabled = settings.narration;
+
+        // Apply text size
+        document.body.classList.remove("large-text", "extra-large-text");
+        if (settings.textSize === "large") {
+          document.body.classList.add("large-text");
+        } else if (settings.textSize === "extra-large") {
+          document.body.classList.add("extra-large-text");
+        }
+
+        // Apply contrast
+        if (settings.highContrast) {
+          document.body.classList.add("high-contrast");
+        } else {
+          document.body.classList.remove("high-contrast");
+        }
+
+        // Apply reduced motion
+        if (settings.reducedMotion) {
+          document.body.classList.add("reduced-motion");
+        } else {
+          document.body.classList.remove("reduced-motion");
+        }
+
+        // TODO BACKEND: Save all settings
+        console.log("[BACKEND PLACEHOLDER] Save user settings:", settings);
+
+        alert("Settings saved successfully!");
+      }
+
+      function resetToStandard() {
+        applyProfile("standard");
+        $("#settingsProfile").value = "standard";
+        $("#settingsLanguage").value = "en";
+        $("#settingsTextSize").value = "normal";
+        $("#settingsHighContrast").checked = false;
+        $("#settingsNarration").checked = false;
+        $("#settingsReducedMotion").checked = false;
+
+        // TODO BACKEND: Reset user preferences
+        console.log("[BACKEND PLACEHOLDER] Reset to standard preferences");
+      }
+
+      // ===== BACKEND INTEGRATION PLACEHOLDERS =====
+
+      // Authentication & User Management
+      function createUserAccount(userData) {
+        // TODO BACKEND: POST /api/auth/register
+        console.log("[BACKEND PLACEHOLDER] Create user account:", userData);
+        return Promise.resolve({ success: true, userId: "user_123" });
+      }
+
+      function verifyEmail(email) {
+        // TODO BACKEND: POST /api/auth/verify-email
+        console.log("[BACKEND PLACEHOLDER] Send email verification:", email);
+        return Promise.resolve({ success: true });
+      }
+
+      function sendOTP(mobile) {
+        // TODO BACKEND: POST /api/auth/send-otp
+        console.log("[BACKEND PLACEHOLDER] Send OTP to:", mobile);
+        return Promise.resolve({ success: true });
+      }
+
+      function submitKYC(kycData) {
+        // TODO BACKEND: POST /api/kyc/submit
+        console.log("[BACKEND PLACEHOLDER] Submit KYC:", kycData);
+        return Promise.resolve({ success: true, status: "pending" });
+      }
+
+      function validateBankDetails(bankData) {
+        // TODO BACKEND: POST /api/banking/validate
+        console.log("[BACKEND PLACEHOLDER] Validate bank details:", bankData);
+        return Promise.resolve({ success: true });
+      }
+
+      function saveSecuritySettings(securityData) {
+        // TODO BACKEND: POST /api/security/setup
+        console.log(
+          "[BACKEND PLACEHOLDER] Save security settings:",
+          securityData
+        );
+        return Promise.resolve({ success: true });
+      }
+
+      function saveUserPreferences(preferences) {
+        // TODO BACKEND: PUT /api/user/preferences
+        console.log(
+          "[BACKEND PLACEHOLDER] Save user preferences:",
+          preferences
+        );
+        return Promise.resolve({ success: true });
+      }
+
+      function markOnboardingComplete() {
+        // TODO BACKEND: PUT /api/user/onboarding-complete
+        console.log("[BACKEND PLACEHOLDER] Mark onboarding complete");
+        return Promise.resolve({ success: true });
+      }
+
+      // Transaction APIs
+      function sendMoney(transactionData) {
+        const apiEndpoint = `sendMoney_${AppState.selectedProfile}`;
+        // TODO BACKEND: POST /api/transactions/send
+        console.log(`[BACKEND PLACEHOLDER] ${apiEndpoint}:`, transactionData);
+        return Promise.resolve({ success: true, transactionId: "txn_123" });
+      }
+
+      function generateReceiveCode() {
+        const apiEndpoint = `generateReceiveCode_${AppState.selectedProfile}`;
+        // TODO BACKEND: POST /api/transactions/receive-code
+        console.log(`[BACKEND PLACEHOLDER] ${apiEndpoint}`);
+        return Promise.resolve({
+          qrCode: "data:image/png;base64,...",
+          upiId: "user@neuropay",
+        });
+      }
+
+      function checkBalance() {
+        const apiEndpoint = `checkBalance_${AppState.selectedProfile}`;
+        // TODO BACKEND: GET /api/account/balance
+        console.log(`[BACKEND PLACEHOLDER] ${apiEndpoint}`);
+        return Promise.resolve({
+          balance: 12345.67,
+          wallet: 2345.67,
+          bank: 10000,
+        });
+      }
+
+      function getTransactions() {
+        const apiEndpoint = `getTransactions_${AppState.selectedProfile}`;
+        // TODO BACKEND: GET /api/transactions/history
+        console.log(`[BACKEND PLACEHOLDER] ${apiEndpoint}`);
+        return Promise.resolve({ transactions: [] });
+      }
+
+      // Telemetry & Analytics
+      function trackUserInteraction(action, data) {
+        // TODO BACKEND: POST /api/telemetry/interaction
+        console.log("[BACKEND PLACEHOLDER] Track interaction:", action, data);
+      }
+
+      function trackAccessibilityUsage(profile, features) {
+        // TODO BACKEND: POST /api/telemetry/accessibility
+        console.log(
+          "[BACKEND PLACEHOLDER] Track accessibility usage:",
+          profile,
+          features
+        );
+      }
+
+      // Trusted Contacts (for future implementation)
+      function addTrustedContact(contactData) {
+        // TODO BACKEND: POST /api/contacts/trusted
+        console.log("[BACKEND PLACEHOLDER] Add trusted contact:", contactData);
+        return Promise.resolve({ success: true });
+      }
+
+      function notifyTrustedContacts(event) {
+        // TODO BACKEND: POST /api/contacts/notify
+        console.log("[BACKEND PLACEHOLDER] Notify trusted contacts:", event);
+        return Promise.resolve({ success: true });
+      }
+
+      // ===== DEMO MODE TOGGLE =====
+      function enableDemoMode() {
+        // TODO BACKEND: Enable demo mode (skip real KYC/banking)
+        console.log("[BACKEND PLACEHOLDER] Enable demo mode");
+        AppState.demoMode = true;
+      }
+
+      // Add demo mode toggle to landing page
+      const demoToggle = document.createElement("div");
+      demoToggle.innerHTML = `
+            <div style="position: fixed; bottom: var(--space-4); left: var(--space-4); z-index: 100;">
+                <button id="demoModeBtn" class="btn btn-secondary" style="font-size: var(--font-size-sm);">
+                    🧪 Demo Mode
+                </button>
+            </div>
+        `;
+      document.body.appendChild(demoToggle);
+
+      $("#demoModeBtn").addEventListener("click", () => {
+        enableDemoMode();
+        alert("Demo mode enabled - KYC and banking steps will be simulated");
+      });
+
+      // ===== KEYBOARD NAVIGATION =====
+      document.addEventListener("keydown", (e) => {
+        // Escape key handling
+        if (e.key === "Escape") {
+          if ($("#settingsPanel").classList.contains("open")) {
+            closeSettings();
+          } else if ($("#focusModeOverlay").classList.contains("active")) {
+            toggleFocusMode();
+          }
+        }
+
+        // Tab navigation enhancement
+        if (e.key === "Tab") {
+          // Ensure focus is visible
+          setTimeout(() => {
+            if (document.activeElement) {
+              document.activeElement.scrollIntoView({
+                behavior: "smooth",
+                block: "center",
+              });
+            }
+          }, 100);
+        }
+      });
+
+      // ===== RESPONSIVE BEHAVIOR =====
+      function handleResize() {
+        // Adjust layout for mobile devices
+        if (window.innerWidth < 768) {
+          $$(".dashboard-grid").forEach((grid) => {
+            grid.style.gridTemplateColumns = "repeat(2, 1fr)";
+          });
+        }
+      }
+
+      window.addEventListener("resize", handleResize);
+      handleResize(); // Initial call
+
+      // ===== ACCESSIBILITY ANNOUNCEMENTS =====
+      function announceToScreenReader(message) {
+        const announcement = document.createElement("div");
+        announcement.setAttribute("aria-live", "polite");
+        announcement.setAttribute("aria-atomic", "true");
+        announcement.style.position = "absolute";
+        announcement.style.left = "-10000px";
+        announcement.style.width = "1px";
+        announcement.style.height = "1px";
+        announcement.style.overflow = "hidden";
+        announcement.textContent = message;
+
+        document.body.appendChild(announcement);
+        setTimeout(() => document.body.removeChild(announcement), 1000);
+      }
+
+      // ===== INITIALIZATION =====
+      console.log("🚀 NeuroPay app initialized");
+      console.log("📱 Ready for backend integration");
+      console.log("♿ Accessibility features enabled");
+    </script>
+
+    <!-- === APPEND-ONLY: NeuroPay Assistant + Final Transaction UI ===
+     Paste this block at the very end of index.html (before </body>).
+     This block DOES NOT modify your existing code — it only adds new
+     DOM, CSS and JS that integrate with typical Send/Navigation elements.
+-->
+    <style>
+      /* Namespaced styles to avoid collisions */
+      #np_assistant_toggle {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: #2b6ef6;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        cursor: pointer;
+        box-shadow: 0 8px 28px rgba(32, 32, 32, 0.18);
+      }
+      #np_assistant_panel {
+        position: fixed;
+        right: 18px;
+        bottom: 96px;
+        width: 360px;
+        max-width: calc(100% - 36px);
+        height: 520px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 18px 50px rgba(20, 20, 20, 0.18);
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        font-family: Inter, system-ui, Arial, sans-serif;
+      }
+      #np_assistant_panel .np_header {
+        background: #2b6ef6;
+        color: #fff;
+        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      #np_assistant_panel .np_messages {
+        padding: 12px;
+        flex: 1;
+        overflow: auto;
+        background: #f7fbff;
+      }
+      #np_assistant_panel .np_input {
+        display: flex;
+        gap: 8px;
+        padding: 10px;
+        border-top: 1px solid #eee;
+      }
+      .np_msg {
+        display: inline-block;
+        margin: 8px 0;
+        padding: 10px 12px;
+        border-radius: 10px;
+        max-width: 78%;
+        line-height: 1.3;
+      }
+      .np_msg.bot {
+        background: #eef5ff;
+        color: #07123a;
+        border-bottom-left-radius: 2px;
+      }
+      .np_msg.user {
+        background: #2b6ef6;
+        color: #fff;
+        margin-left: auto;
+        border-bottom-right-radius: 2px;
+      }
+      .np_micro {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        font-size: 18px;
+      }
+      .np_btn {
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .np_secondary {
+        background: #eef2ff;
+        color: #0b2a66;
+      }
+      .np_primary {
+        background: #2b6ef6;
+        color: #fff;
+      }
+
+      /* small screen */
+      @media (max-width: 420px) {
+        #np_assistant_panel {
+          right: 12px;
+          left: 12px;
+          width: auto;
+          height: 48vh;
+          bottom: 86px;
+        }
+        #np_assistant_toggle {
+          right: 12px;
+          bottom: 12px;
+        }
+      }
+
+      /* transaction modal (namespaced) */
+      #np_txn_modal {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 94%;
+        max-width: 640px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 20px 60px rgba(8, 12, 32, 0.25);
+        z-index: 10000;
+        display: none;
+        padding: 18px;
+      }
+      #np_txn_modal .row {
+        display: flex;
+        justify-content: space-between;
+        margin: 8px 0;
+      }
+      #np_txn_modal .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 14px;
+        justify-content: flex-end;
+      }
+      #np_txn_modal .close_x {
+        position: absolute;
+        right: 12px;
+        top: 10px;
+        cursor: pointer;
+        font-weight: 700;
+        color: #666;
+      }
+    </style>
+
+    <!-- assistant toggle + panel -->
+    <div
+      id="np_assistant_toggle"
+      title="NeuroBot — tap for help"
+      aria-hidden="false"
+    >
+      💬
+    </div>
+
+    <div
+      id="np_assistant_panel"
+      aria-hidden="true"
+      role="dialog"
+      aria-label="NeuroPay assistant"
+      style="display: none"
+    >
+      <div class="np_header">
+        <div style="font-weight: 700">NeuroBot</div>
+        <div style="display: flex; gap: 8px; align-items: center">
+          <button
+            id="np_assistant_settings_shortcut"
+            class="np_btn np_secondary"
+            title="Open settings"
+          >
+            ⚙️
+          </button>
+          <button id="np_assistant_close" class="np_btn" title="Close">
+            ✕
+          </button>
+        </div>
+      </div>
+      <div
+        id="np_messages"
+        class="np_messages"
+        role="log"
+        aria-live="polite"
+      ></div>
+      <div class="np_input">
+        <button id="np_mic_btn" class="np_micro" title="Start voice input">
+          🎤
+        </button>
+        <input
+          id="np_input"
+          type="text"
+          placeholder="Ask me to help (e.g., help me send money)"
+          style="
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #e6eefc;
+          "
+          aria-label="Assistant input"
+        />
+        <button id="np_send_btn" class="np_btn np_primary">Send</button>
+      </div>
+    </div>
+
+    <!-- transaction modal that we create (non-intrusive) -->
+    <div id="np_txn_modal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="close_x" id="np_txn_close">✕</div>
+      <h3 id="np_txn_title">Confirm transaction</h3>
+      <div id="np_txn_content">
+        <div class="row">
+          <div><strong>To</strong></div>
+          <div id="np_txn_to">-</div>
+        </div>
+        <div class="row">
+          <div><strong>Amount</strong></div>
+          <div id="np_txn_amount">₹0</div>
+        </div>
+        <div class="row">
+          <div><strong>Note</strong></div>
+          <div id="np_txn_note">-</div>
+        </div>
+        <div class="row" id="np_txn_pin_row" style="display: none">
+          <div><strong>Enter PIN</strong></div>
+          <div>
+            <input
+              id="np_txn_pin"
+              type="password"
+              inputmode="numeric"
+              maxlength="6"
+              style="padding: 6px; border-radius: 6px; border: 1px solid #ddd"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="np_txn_cancel" class="np_btn np_secondary">Cancel</button>
+        <button id="np_txn_confirm" class="np_btn np_primary">
+          Confirm & Send
+        </button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        // Namespaced variables
+        const toggle = document.getElementById("np_assistant_toggle");
+        const panel = document.getElementById("np_assistant_panel");
+        const messages = document.getElementById("np_messages");
+        const input = document.getElementById("np_input");
+        const sendBtn = document.getElementById("np_send_btn");
+        const closeBtn = document.getElementById("np_assistant_close");
+        const micBtn = document.getElementById("np_mic_btn");
+        const settingsShortcut = document.getElementById(
+          "np_assistant_settings_shortcut"
+        );
+
+        const txnModal = document.getElementById("np_txn_modal");
+        const txnClose = document.getElementById("np_txn_close");
+        const txnCancel = document.getElementById("np_txn_cancel");
+        const txnConfirm = document.getElementById("np_txn_confirm");
+
+        // state
+        const NP = {
+          open: false,
+          recognition: null,
+          isRecording: false,
+          narration: false,
+          lastContext: null,
+          pendingTransaction: null,
+          aiEndpoint: null, // TODO: set server AI endpoint if available e.g. '/api/neurobot'
+        };
+
+        // utility: append bot/user message
+        function appendMsg(who, text) {
+          const d = document.createElement("div");
+          d.className = "np_msg " + (who === "bot" ? "bot" : "user");
+          d.textContent = text;
+          messages.appendChild(d);
+          messages.scrollTop = messages.scrollHeight;
+        }
+
+        // TTS helper
+        function speak(text) {
+          if (!("speechSynthesis" in window)) return;
+          const ut = new SpeechSynthesisUtterance(text);
+          ut.rate = 0.92;
+          speechSynthesis.speak(ut);
+        }
+
+        // Basic AI reply function (stub) - integrates with server if NP.aiEndpoint set
+        async function getAIReply(userText, context) {
+          // If user set up a backend, call it
+          if (NP.aiEndpoint) {
+            try {
+              const resp = await fetch(NP.aiEndpoint, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: userText, context }),
+              });
+              if (resp.ok) {
+                const data = await resp.json();
+                if (data && data.reply) return data.reply;
+              }
+            } catch (err) {
+              console.warn("AI endpoint error", err);
+            }
+          }
+
+          // Local fallback heuristics for demo
+          const l = (userText || "").toLowerCase();
+          if (l.includes("help") || l.includes("how"))
+            return 'I can guide you step-by-step: say "send" to open Send Money flow; or "balance" to hear your demo balance.';
+          if (l.includes("balance"))
+            return 'Demo balance: ₹12,345.67. Say "send" to pay someone.';
+          if (l.startsWith("send")) {
+            // attempt to parse pattern "send 500 to name@upi" or "send to name 500"
+            const m =
+              userText.match(
+                /send\s*₹?\s*([0-9]+(?:\.[0-9]{1,2})?)\s*(to)?\s*(.+)/i
+              ) || userText.match(/send\s*to\s*(.+)\s*₹?\s*([0-9]+)/i);
+            if (m) {
+              // normalize
+              let amount = m[1] || m[2];
+              let recipient = m[3] || m[1];
+              // if parse failed, fallback
+              return `I understood a payment: ₹${amount} to ${recipient}. I will open the Send Money screen and pre-fill it for you.`;
+            }
+            return 'To send money, tell me the recipient and amount, for example: "send ₹250 to akash@upi"';
+          }
+          if (l === "yes" || l === "confirm")
+            return 'If you want to confirm a pending transaction, press Confirm in the dialog or say "confirm transaction".';
+          return "Sorry — I'm a demo assistant. You can say: 'help', 'send 500 to name@upi', 'balance', or 'confirm'.";
+        }
+
+        // open/close assistant
+        function openAssistant() {
+          panel.style.display = "flex";
+          panel.setAttribute("aria-hidden", "false");
+          NP.open = true;
+          appendMsg(
+            "bot",
+            'Hi, I am NeuroBot. I can guide you through onboarding and payments. Say "send" to start sending money or ask for help.'
+          );
+          messages.scrollTop = messages.scrollHeight;
+          input.focus();
+        }
+        function closeAssistant() {
+          panel.style.display = "none";
+          panel.setAttribute("aria-hidden", "true");
+          NP.open = false;
+        }
+
+        toggle.addEventListener("click", () => {
+          if (NP.open) closeAssistant();
+          else openAssistant();
+        });
+        closeBtn.addEventListener("click", closeAssistant);
+
+        // keyboard accessibility
+        toggle.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") openAssistant();
+        });
+
+        // send flow
+        sendBtn.addEventListener("click", async () => {
+          const text = input.value.trim();
+          if (!text) return;
+          appendMsg("user", text);
+          input.value = "";
+          const reply = await getAIReply(text, NP.lastContext);
+          appendMsg("bot", reply);
+          // speak optionally
+          if (NP.narration) speak(reply);
+
+          // quick intent handling for "send ..." commands
+          if (/^send\s+/i.test(text) || /pay/i.test(text)) {
+            // Attempt to extract amount and recipient
+            // patterns: "send 500 to name", "send to name 500", "send name 500", "send ₹500 to name@upi"
+            let amount = null,
+              recipient = null;
+            const m1 = text.match(
+              /send\s*₹?\s*([0-9]+(?:\.[0-9]{1,2})?)\s*(to)?\s*(.+)/i
+            );
+            const m2 = text.match(
+              /send\s*to\s*(.+)\s*₹?\s*([0-9]+(?:\.[0-9]{1,2})?)/i
+            );
+            if (m1) {
+              amount = m1[1];
+              recipient = m1[3];
+            } else if (m2) {
+              recipient = m2[1];
+              amount = m2[2];
+            }
+
+            // Try to open app's send screen if a known function exists
+            // 1) If your app has a function showScreen('sendMoneyScreen') or similar, call it.
+            if (typeof window.showScreen === "function") {
+              try {
+                window.showScreen("sendMoneyScreen");
+              } catch (e) {
+                /* ignore */
+              }
+            }
+
+            // 2) Try to pre-fill fields if they exist
+            setTimeout(() => {
+              if (recipient) {
+                const recEls = document.querySelectorAll(
+                  'input[name*=recip], input[id*=recip], input[placeholder*="UPI"], input[placeholder*="Recipient"], input[placeholder*="recipient"]'
+                );
+                if (recEls.length) recEls[0].value = recipient.trim();
+              }
+              if (amount) {
+                const amtEls = document.querySelectorAll(
+                  'input[name*=amount], input[id*=amount], input[placeholder*="Amount"], input[placeholder*="amount"]'
+                );
+                if (amtEls.length) amtEls[0].value = amount;
+              }
+              // find obvious send button and click to start the flow, else open our confirm modal
+              const sendBtnCandidates = findSendButtons();
+              if (sendBtnCandidates.length === 1) {
+                // call click to let original flow handle validation
+                sendBtnCandidates[0].click();
+              } else {
+                // fallback: open our confirm modal
+                openTxnModal({
+                  recipient: recipient || "Unknown",
+                  amount: amount || "0",
+                  note: "",
+                });
+              }
+            }, 200);
+          }
+        });
+
+        // handle pressing Enter inside input
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") sendBtn.click();
+        });
+
+        // microphone: SpeechRecognition (if available)
+        function setupRecognition() {
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR) {
+            micBtn.style.display = "none";
+            return;
+          }
+          NP.recognition = new SR();
+          NP.recognition.lang = "en-IN";
+          NP.recognition.interimResults = false;
+          NP.recognition.maxAlternatives = 1;
+          NP.recognition.onresult = function (evt) {
+            const text = evt.results[0][0].transcript;
+            appendMsg("user", text);
+            input.value = text;
+            sendBtn.click();
+          };
+          NP.recognition.onend = function () {
+            NP.isRecording = false;
+            micBtn.textContent = "🎤";
+          };
+          micBtn.addEventListener("click", () => {
+            if (NP.isRecording) {
+              NP.recognition.stop();
+              NP.isRecording = false;
+              micBtn.textContent = "🎤";
+            } else {
+              NP.recognition.start();
+              NP.isRecording = true;
+              micBtn.textContent = "⏺";
+            }
+          });
+        }
+        setupRecognition();
+
+        // Settings shortcut: try to find a settings open function or button in the page and click it
+        settingsShortcut.addEventListener("click", () => {
+          // candidate selectors for settings button
+          const candidates = Array.from(
+            document.querySelectorAll("button, a")
+          ).filter((el) => {
+            const t = (el.innerText || "").toLowerCase();
+            return (
+              t.includes("setting") ||
+              t.includes("⚙") ||
+              t.includes("preferences")
+            );
+          });
+          if (candidates.length) {
+            candidates[0].click();
+            return;
+          }
+          // fallback: announce
+          appendMsg(
+            "bot",
+            "No settings button found in the page. Please open settings from the top-right."
+          );
+          if (NP.narration)
+            speak(
+              "No settings button found. Please open settings from the top-right."
+            );
+        });
+
+        // helper to find "Send Money" style buttons (heuristic)
+        function findSendButtons() {
+          const candidates = Array.from(
+            document.querySelectorAll(
+              "button,input[type=button],input[type=submit]"
+            )
+          ).filter((b) => {
+            const txt = (b.innerText || b.value || "").toLowerCase();
+            if (!txt) return false;
+            // common labels
+            return (
+              txt.includes("send") ||
+              txt.includes("pay") ||
+              txt.includes("transfer")
+            );
+          });
+          return candidates;
+        }
+
+        // If the page already has a well-known sendMoney handler named sendMoney or window.sendMoney,
+        // we attempt to wrap it to show confirmation then call original.
+        function wrapExistingSendFunction() {
+          const fnNames = [
+            "sendMoney",
+            "doSend",
+            "handleSend",
+            "submitPayment",
+          ];
+          fnNames.forEach((name) => {
+            if (typeof window[name] === "function") {
+              const orig = window[name];
+              window[name] = async function (...args) {
+                // try to extract recipient and amount from args (best-effort)
+                let recipient = "Unknown",
+                  amount = "0",
+                  note = "";
+                try {
+                  const d = args[0] || {};
+                  if (typeof d === "object") {
+                    recipient =
+                      d.recipient || d.to || d.upi || d.account || recipient;
+                    amount = d.amount || d.value || amount;
+                    note = d.note || d.description || note;
+                  }
+                } catch (e) {}
+                // show modal confirmation
+                const ok = await new Promise((resolve) => {
+                  openTxnModal({ recipient, amount, note }, (confirmed, pin) =>
+                    resolve(confirmed)
+                  );
+                });
+                if (ok) return orig.apply(this, args);
+                return { success: false, cancelled: true };
+              };
+            }
+          });
+        }
+        // call wrap attempt
+        wrapExistingSendFunction();
+
+        // If there are obvious send buttons, attach a click handler that intercepts and shows confirmation
+        function hookSendButtons() {
+          const buttons = findSendButtons();
+          buttons.forEach((b) => {
+            // skip if already attached by our code
+            if (b.dataset.npAttached === "1") return;
+            b.dataset.npAttached = "1";
+            b.addEventListener(
+              "click",
+              function (ev) {
+                try {
+                  // attempt to find nearby fields for amt & recip
+                  const container = b.closest("form") || document;
+                  let recipientEl = container.querySelector(
+                    'input[name*=recip], input[id*=recip], input[placeholder*="UPI"], input[placeholder*="Recipient"], input[placeholder*="recipient"]'
+                  );
+                  let amountEl = container.querySelector(
+                    'input[name*=amount], input[id*=amount], input[placeholder*="Amount"], input[placeholder*="amount"], input[type=number]'
+                  );
+                  let noteEl = container.querySelector(
+                    'input[name*=note], textarea[name*=note], input[id*=note], textarea[id*=note], input[placeholder*="Note"]'
+                  );
+
+                  const recipient = recipientEl ? recipientEl.value || "" : "";
+                  const amount = amountEl ? amountEl.value || "" : "";
+                  const note = noteEl ? noteEl.value || "" : "";
+
+                  // If we detect form validation that would normally fire, allow event to continue if fields are empty.
+                  // We'll intercept only when recipient or amount present (so we avoid blocking other uses)
+                  if (recipient || amount) {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    openTxnModal(
+                      {
+                        recipient: recipient || "Unknown",
+                        amount: amount || "0",
+                        note: note || "",
+                      },
+                      async (confirmed, pin) => {
+                        if (confirmed) {
+                          // try to call original button action: if it's inside a form, submit the form; else, if it had onclick attribute, call it
+                          const form = b.closest("form");
+                          if (
+                            form &&
+                            form.reportValidity &&
+                            form.checkValidity &&
+                            form.checkValidity()
+                          ) {
+                            // insert hidden PIN if needed
+                            // set a custom data property so original code can read pin from DOM if it expects
+                            if (pin) {
+                              const pinField = document.createElement("input");
+                              pinField.type = "hidden";
+                              pinField.name = "np_pin";
+                              pinField.value = pin;
+                              form.appendChild(pinField);
+                            }
+                            form.submit();
+                          } else {
+                            // try clicking after a short delay (so any UI updates complete)
+                            setTimeout(() => {
+                              b.removeEventListener("click", arguments.callee);
+                              b.click();
+                            }, 80);
+                          }
+                        } else {
+                          appendMsg("bot", "Okay, transaction cancelled.");
+                          if (NP.narration) speak("Transaction cancelled.");
+                        }
+                      }
+                    );
+                  } // else allow click as normal
+                } catch (e) {
+                  console.warn("np hook error", e);
+                }
+              },
+              { capture: true }
+            );
+          });
+        }
+        // initial hook
+        setTimeout(hookSendButtons, 800);
+        // watch for dynamically added send buttons
+        const observer = new MutationObserver((mut) => {
+          hookSendButtons();
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+
+        // Open our transaction modal and pass a callback to resolve confirm/cancel
+        function openTxnModal(data, cb) {
+          NP.pendingTransaction = Object.assign({}, data);
+          if (data.amount)
+            document.getElementById("np_txn_amount").textContent =
+              "₹" + String(data.amount);
+          document.getElementById("np_txn_to").textContent =
+            data.recipient || "-";
+          document.getElementById("np_txn_note").textContent = data.note || "-";
+          // show pin row based on whether page expects it (we show always for demo)
+          document.getElementById("np_txn_pin_row").style.display = "flex";
+          txnModal.style.display = "block";
+          txnModal.setAttribute("aria-hidden", "false");
+
+          function cleanup() {
+            txnModal.style.display = "none";
+            txnModal.setAttribute("aria-hidden", "true");
+            document.getElementById("np_txn_pin").value = "";
+            if (cb) cb(false, null);
+          }
+
+          txnCancel.onclick = cleanup;
+          txnClose.onclick = cleanup;
+
+          txnConfirm.onclick = function () {
+            // read pin
+            const pin = document.getElementById("np_txn_pin").value || null;
+            // For demo, just "send" using either your global sendMoney function or a fallback
+            // TODO: you can replace the fetch below with your server/api call
+            (async () => {
+              appendMsg(
+                "bot",
+                `Sending ₹${data.amount} to ${data.recipient}...`
+              );
+              if (NP.narration)
+                speak(`Sending ${data.amount} rupees to ${data.recipient}.`);
+              // Attempt to call window.sendMoney if present
+              let result = null;
+              try {
+                if (typeof window.sendMoney === "function") {
+                  result = await window.sendMoney({
+                    recipient: data.recipient,
+                    amount: data.amount,
+                    note: data.note,
+                    pin,
+                  });
+                } else if (typeof window.processSendMoney === "function") {
+                  result = await window.processSendMoney({
+                    recipient: data.recipient,
+                    amount: data.amount,
+                    note,
+                    pin,
+                  });
+                } else {
+                  // demo fake call
+                  await new Promise((r) => setTimeout(r, 900));
+                  result = {
+                    success: true,
+                    transactionId:
+                      "demo_txn_" + Math.floor(Math.random() * 900000),
+                  };
+                }
+              } catch (e) {
+                console.warn("np send wrapper error", e);
+                result = { success: false, error: String(e) };
+              }
+
+              if (result && result.success) {
+                appendMsg(
+                  "bot",
+                  `Payment complete. Transaction id ${
+                    result.transactionId || "n/a"
+                  }`
+                );
+                if (NP.narration) speak("Payment complete.");
+                // show a small receipt in-app (non-destructive)
+                showReceipt({
+                  recipient: data.recipient,
+                  amount: data.amount,
+                  note: data.note,
+                  txnId: result.transactionId || "n/a",
+                });
+                txnModal.style.display = "none";
+                if (cb) cb(true, pin);
+              } else {
+                appendMsg(
+                  "bot",
+                  "Payment failed. Please try again or check details."
+                );
+                if (NP.narration) speak("Payment failed. Please try again.");
+                if (cb) cb(false, pin);
+              }
+            })();
+          };
+        }
+
+        // show a small in-page receipt (non-intrusive)
+        function showReceipt({ recipient, amount, note, txnId }) {
+          const el = document.createElement("div");
+          el.style.position = "fixed";
+          el.style.right = "18px";
+          el.style.top = "18px";
+          el.style.zIndex = 10001;
+          el.style.background = "#fff";
+          el.style.border = "1px solid #e6eefc";
+          el.style.padding = "12px 14px";
+          el.style.borderRadius = "10px";
+          el.style.boxShadow = "0 10px 38px rgba(10,10,30,0.12)";
+          el.innerHTML = `<strong>Payment successful</strong><div style="font-size:13px">₹${amount} to ${recipient}</div><div style="margin-top:8px; display:flex; gap:8px"><button class="np_btn np_secondary" id="np_rcp_copy">Copy</button><button class="np_btn np_primary" id="np_rcp_close">Close</button></div>`;
+          document.body.appendChild(el);
+          document
+            .getElementById("np_rcp_copy")
+            .addEventListener("click", () => {
+              const text = `NeuroPay receipt\nTo: ${recipient}\nAmount: ₹${amount}\nTxn: ${txnId}\nNote: ${
+                note || "-"
+              }`;
+              navigator.clipboard.writeText(text).then(() => {
+                appendMsg("bot", "Receipt copied to clipboard.");
+                if (NP.narration) speak("Receipt copied to clipboard.");
+              });
+            });
+          document
+            .getElementById("np_rcp_close")
+            .addEventListener("click", () => el.remove());
+          setTimeout(() => {
+            try {
+              el.remove();
+            } catch (e) {}
+          }, 12000);
+        }
+
+        // small helpful hint: when the app changes screens, bot can offer short guidance
+        // Try to listen to common showScreen function or hashchange events
+        function tryInstallScreenWatcher() {
+          // if page uses showScreen function, monkey-patch to notify our assistant
+          if (typeof window.showScreen === "function") {
+            const orig = window.showScreen;
+            window.showScreen = function (screenId, ...args) {
+              try {
+                appendMsg(
+                  "bot",
+                  `You're on ${screenId}. I can guide this step — ask me to help.`
+                );
+              } catch (e) {}
+              return orig.apply(this, [screenId, ...args]);
+            };
+          }
+          // also watch hash changes (some SPAs use hashes)
+          window.addEventListener("hashchange", function () {
+            appendMsg(
+              "bot",
+              `Page changed. I can help with the current screen.`
+            );
+          });
+        }
+        tryInstallScreenWatcher();
+
+        // expose a small API to open assistant and prefill send data from other scripts without editing existing code
+        window.NeuropayAssistant = {
+          open: openAssistant,
+          close: closeAssistant,
+          prefillAndOpenSend: (recipient, amount, note) => {
+            // pre-fill any fields matching typical names
+            const recEls = document.querySelectorAll(
+              'input[name*=recip], input[id*=recip], input[placeholder*="UPI"], input[placeholder*="Recipient"], input[placeholder*="recipient"]'
+            );
+            const amtEls = document.querySelectorAll(
+              'input[name*=amount], input[id*=amount], input[placeholder*="Amount"], input[placeholder*="amount"], input[type=number]'
+            );
+            if (recEls.length) recEls[0].value = recipient || "";
+            if (amtEls.length) amtEls[0].value = amount || "";
+            openAssistant();
+            // optionally open sendMoney screen if showScreen exists
+            if (typeof window.showScreen === "function")
+              window.showScreen("sendMoneyScreen");
+          },
+          setAIEndpoint: (url) => {
+            NP.aiEndpoint = url;
+          },
+        };
+
+        // expose a small welcome message after load (but don't auto-open)
+        setTimeout(() => {
+          appendMsg(
+            "bot",
+            'Tip: ask "help" or "send 500 to name@upi". I will try to assist and pre-fill send forms.'
+          );
+        }, 900);
+
+        // Try hooking send buttons repeatedly for single-page apps
+        const periodicHook = setInterval(hookSendButtons, 1500);
+        // stop after 20s
+        setTimeout(() => clearInterval(periodicHook), 20000);
+      })();
+    </script>
+    <!-- === END append-only block === -->
+
+    <style>
+      /* simple transaction animation */
+      #np_txn_anim {
+        text-align: center;
+        padding: 20px;
+      }
+      #np_txn_anim .circle {
+        width: 60px;
+        height: 60px;
+        border: 6px solid #2b6ef6;
+        border-top-color: transparent;
+        border-radius: 50%;
+        margin: 20px auto;
+        animation: spin 1s linear infinite;
+      }
+      #np_txn_anim .check {
+        font-size: 48px;
+        color: #2b6ef6;
+        animation: pop 0.4s ease-out forwards;
+        display: none;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.5);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+    </style>
+
+    <script>
+      (function () {
+        // helper to run animation after confirm
+
+        // add to history list
+        function addTxnToHistory(txn) {
+          // find transactions screen list container
+          const list = document.querySelector(
+            "#transactionsScreen .transactions-list, #transactionsScreen ul, #transactionsScreen .list"
+          );
+          if (!list) return;
+          const li = document.createElement("div");
+          li.className = "transaction-item";
+          li.style.padding = "8px 0";
+          li.innerHTML = `
+      <strong>₹${txn.amount}</strong> to ${txn.recipient}
+      <div style="font-size:12px; color:#555;">${txn.date.toLocaleString()} — ID ${
+            txn.txnId
+          }</div>
+    `;
+          list.prepend(li);
+        }
+
+        // patch confirm button from previous block
+        const oldConfirm = document.getElementById("np_txn_confirm");
+        if (oldConfirm) {
+          oldConfirm.addEventListener("click", function handler(ev) {
+            ev.stopImmediatePropagation(); // override older listener
+            const pin = document.getElementById("np_txn_pin").value;
+            const to = document.getElementById("np_txn_to").textContent;
+            const amt = document
+              .getElementById("np_txn_amount")
+              .textContent.replace(/[₹]/g, "");
+            const note = document.getElementById("np_txn_note").textContent;
+            const txnId = "txn_" + Math.floor(Math.random() * 999999);
+            showTxnAnimation(to, amt, note, txnId);
+          });
+        }
+      })();
+    </script>
+
+    <!-- === APPEND-ONLY: Fix dashboards + Payment success screen === -->
+
+    <style>
+      /* Success animation styles */
+      #paymentSuccessScreen .anim {
+        text-align: center;
+        padding: 40px 20px;
+      }
+      #paymentSuccessScreen .circle {
+        width: 80px;
+        height: 80px;
+        border: 8px solid #2b6ef6;
+        border-top-color: transparent;
+        border-radius: 50%;
+        margin: 30px auto;
+        animation: spin 1s linear infinite;
+      }
+      #paymentSuccessScreen .check {
+        font-size: 60px;
+        color: #2b6ef6;
+        display: none;
+        animation: pop 0.4s ease-out forwards;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.5);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+    </style>
+
+    <!-- New Payment Success Screen -->
+    <div id="paymentSuccessScreen" class="screen">
+      <div class="container">
+        <div
+          class="card"
+          style="
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 20px;
+            text-align: center;
+          "
+        >
+          <h2>Payment Status</h2>
+          <div class="anim">
+            <div class="circle" id="payAnimCircle"></div>
+            <div class="check" id="payAnimCheck">✅</div>
+          </div>
+          <p id="paySuccessMsg">Sending...</p>
+          <div style="margin-top: 20px">
+            <button id="payVoiceBtn" class="btn btn-secondary">🔊 Speak</button>
+            <button id="payDoneBtn" class="btn btn-primary">
+              🏠 Back to Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        // 1) Fix dashboards: add Balance + Transactions to ADHD/Autism/Elderly
+        function fixDashboards() {
+          ["adhd", "autism", "elderly"].forEach((profile) => {
+            const dash = document.querySelector(
+              `#${profile}DashboardScreen .actions`
+            );
+            if (dash && !dash.dataset.fixed) {
+              dash.dataset.fixed = "1";
+              dash.innerHTML = `
+          <button onclick="showScreen('sendMoneyScreen')" class="btn btn-primary">📤 Send Money</button>
+          <button onclick="showScreen('receiveMoneyScreen')" class="btn btn-secondary">📥 Receive</button>
+          <button onclick="showScreen('balanceScreen')" class="btn btn-secondary">💰 Check Balance</button>
+          <button onclick="showScreen('transactionsScreen')" class="btn btn-secondary">📑 Transactions</button>
+        `;
+            }
+          });
+        }
+        fixDashboards();
+
+        // 2) Show payment success animation after confirm
+        function showPaymentSuccess(recipient, amount) {
+          showScreen("paymentSuccessScreen");
+          const msg = `₹${amount} sent to ${recipient} successfully.`;
+          document.getElementById("paySuccessMsg").textContent = msg;
+          const circle = document.getElementById("payAnimCircle");
+          const check = document.getElementById("payAnimCheck");
+          circle.style.display = "block";
+          check.style.display = "none";
+
+          setTimeout(() => {
+            circle.style.display = "none";
+            check.style.display = "block";
+          }, 1500);
+
+          // Voice option
+          document.getElementById("payVoiceBtn").onclick = () => {
+            if ("speechSynthesis" in window) {
+              const u = new SpeechSynthesisUtterance(msg);
+              u.rate = 0.9;
+              speechSynthesis.speak(u);
+            }
+          };
+          document.getElementById("payDoneBtn").onclick = () => {
+            showScreen("dashboardScreen");
+          };
+        }
+
+        // 3) Hook into confirm flow from earlier modal
+        const confirmBtn = document.getElementById("np_txn_confirm");
+        if (confirmBtn) {
+          confirmBtn.addEventListener("click", function (ev) {
+            ev.stopImmediatePropagation(); // override
+            const to = document.getElementById("np_txn_to").textContent;
+            const amt = document
+              .getElementById("np_txn_amount")
+              .textContent.replace(/[₹]/g, "");
+            const note = document.getElementById("np_txn_note").textContent;
+            const txnId = "txn_" + Math.floor(Math.random() * 999999);
+            // instead of inline receipt, go to success page
+            showPaymentSuccess(to, amt);
+          });
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        // Function to add missing dashboard actions
+        function addDashboardActions(profileId) {
+          const dash = document.querySelector(
+            `#${profileId}DashboardScreen .actions`
+          );
+          if (dash && !dash.dataset.enhanced) {
+            dash.dataset.enhanced = "1"; // prevent duplicate injection
+
+            // Check if Balance & Transactions already exist
+            const hasBalance = [...dash.querySelectorAll("button")].some((b) =>
+              (b.innerText || "").toLowerCase().includes("balance")
+            );
+            const hasTxn = [...dash.querySelectorAll("button")].some((b) =>
+              (b.innerText || "").toLowerCase().includes("transaction")
+            );
+
+            if (!hasBalance) {
+              const balBtn = document.createElement("button");
+              balBtn.className = "btn btn-secondary";
+              balBtn.textContent = "💰 Check Balance";
+              balBtn.onclick = () => showScreen("balanceScreen");
+              dash.appendChild(balBtn);
+            }
+            if (!hasTxn) {
+              const txnBtn = document.createElement("button");
+              txnBtn.className = "btn btn-secondary";
+              txnBtn.textContent = "📑 Transactions";
+              txnBtn.onclick = () => showScreen("transactionsScreen");
+              dash.appendChild(txnBtn);
+            }
+          }
+        }
+
+        // Apply to ADHD, Autism, Elderly dashboards
+        ["adhd", "autism", "elderly"].forEach(addDashboardActions);
+
+        // Also re-apply when screen changes (in case of SPA navigation)
+        const origShowScreen = window.showScreen;
+        if (typeof origShowScreen === "function") {
+          window.showScreen = function (screenId, ...args) {
+            const res = origShowScreen.apply(this, [screenId, ...args]);
+            if (
+              [
+                "adhdDashboardScreen",
+                "autismDashboardScreen",
+                "elderlyDashboardScreen",
+              ].includes(screenId)
+            ) {
+              addDashboardActions(screenId.replace("DashboardScreen", ""));
+            }
+            return res;
+          };
+        }
+      })();
+    </script>
+
+    <script>
+      (function () {
+        const sendBtn = document.getElementById("sendMoneyBtn");
+        if (sendBtn) {
+          sendBtn.addEventListener("click", function (ev) {
+            ev.preventDefault();
+
+            // Collect form inputs
+            const recipient =
+              document.getElementById("recipient")?.value || "Unknown";
+            const amount = document.getElementById("amount")?.value || "0";
+            const note = document.getElementById("note")?.value || "";
+
+            // Switch screens
+            document
+              .querySelectorAll(".screen")
+              .forEach((s) => s.classList.remove("active"));
+            document
+              .getElementById("paymentSuccessScreen")
+              .classList.add("active");
+
+            // Show details
+            document.getElementById(
+              "successDetails"
+            ).textContent = `₹${amount} has been sent to ${recipient}${
+              note ? " (" + note + ")" : ""
+            }.`;
+
+            // Back to dashboard
+            document.getElementById("successHomeBtn").onclick = () => {
+              showScreen("dashboardScreen");
+            };
+          });
+        }
+      })();
+    </script>
+    <!-- APPEND-ONLY: Fix Send -> open confirm modal, show success & add txn to history -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Utility
+        function addTxnToList(txn) {
+          const list = document.getElementById("transactionsList");
+          if (!list) return;
+          const li = document.createElement("div");
+          li.className = "transaction-item";
+          li.style.padding = "10px 0";
+          li.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-weight:600">Sent to ${escapeHtml(
+            txn.recipient
+          )}</div>
+          <div style="font-size:12px;color:#666">${txn.date.toLocaleString()} • ID ${
+            txn.txnId
+          }</div>
+        </div>
+        <div style="font-weight:600;color:#d9534f">-₹${escapeHtml(
+          txn.amount
+        )}</div>
+      </div>
+    `;
+          // prepend so newest appear on top
+          list.prepend(li);
+        }
+
+        // small html escape
+        function escapeHtml(s) {
+          return String(s).replace(/[&<>"']/g, function (m) {
+            return {
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            }[m];
+          });
+        }
+
+        const sendBtn = document.getElementById("sendMoneyBtn");
+        if (!sendBtn) return;
+
+        // Remove original listener if it was attached to the global handleSendMoney function
+        try {
+          if (typeof window.handleSendMoney === "function") {
+            sendBtn.removeEventListener("click", window.handleSendMoney);
+          }
+        } catch (e) {
+          // ignore
+          console.warn("Could not remove old handler", e);
+        }
+
+        // New click: open the confirm modal (np_txn_modal) with details
+        sendBtn.addEventListener("click", function (ev) {
+          ev && ev.preventDefault && ev.preventDefault();
+
+          const recipientEl = document.getElementById("recipient");
+          const amountEl = document.getElementById("amount");
+          const noteEl = document.getElementById("note");
+
+          const recipient = ((recipientEl && recipientEl.value) || "").trim();
+          const amount = ((amountEl && amountEl.value) || "").trim();
+          const note = ((noteEl && noteEl.value) || "").trim();
+
+          if (!recipient || !amount) {
+            alert("Please fill recipient and amount before confirming.");
+            if (recipientEl) recipientEl.focus();
+            return;
+          }
+
+          const txnModal = document.getElementById("np_txn_modal");
+          if (txnModal) {
+            // Prefill modal values (these IDs exist in your file)
+            const toEl = document.getElementById("np_txn_to");
+            const amtEl = document.getElementById("np_txn_amount");
+            const noteModalEl = document.getElementById("np_txn_note");
+            const pinRow = document.getElementById("np_txn_pin_row");
+            const pinInput = document.getElementById("np_txn_pin");
+
+            if (toEl) toEl.textContent = recipient || "-";
+            if (amtEl) amtEl.textContent = "₹" + amount;
+            if (noteModalEl) noteModalEl.textContent = note || "-";
+            if (pinRow) pinRow.style.display = "flex";
+            if (pinInput) {
+              pinInput.value = "";
+              pinInput.focus();
+            }
+
+            txnModal.style.display = "block";
+            txnModal.setAttribute("aria-hidden", "false");
+
+            // Ensure confirm button is visible and will run the existing animation/handler you already have:
+            // (your file contains listeners that handle #np_txn_confirm click and call showTxnAnimation / addTxnToHistory)
+          } else {
+            // Fallback: show the paymentSuccessScreen if present or simple alert + add to history
+            const showSuccessIfExists =
+              typeof window.showPaymentSuccess === "function";
+            if (showSuccessIfExists) {
+              window.showPaymentSuccess(recipient, amount);
+            } else {
+              alert(`Payment of ₹${amount} to ${recipient} (demo)`);
+            }
+            // Also add to transaction list (fallback)
+            addTxnToList({
+              recipient,
+              amount,
+              note,
+              txnId: "txn_" + Math.floor(Math.random() * 900000),
+              date: new Date(),
+            });
+            // Send user back to dashboard if showScreen exists
+            if (typeof window.showScreen === "function")
+              showScreen("dashboardScreen");
+          }
+        });
+
+        // Wrap showPaymentSuccess (if present) so that when it's used we also add to the history list
+        (function () {
+          const orig = window.showPaymentSuccess;
+          if (typeof orig === "function") {
+            window.showPaymentSuccess = function (recipient, amount, note) {
+              try {
+                orig.apply(this, arguments);
+              } catch (e) {
+                console.warn("orig showPaymentSuccess threw", e);
+              }
+              try {
+                addTxnToList({
+                  recipient: recipient || "Unknown",
+                  amount: amount || "0",
+                  note: note || "",
+                  txnId: "txn_" + Math.floor(Math.random() * 900000),
+                  date: new Date(),
+                });
+              } catch (e) {
+                console.warn("Failed to add txn to list after success", e);
+              }
+            };
+          } else {
+            // if showPaymentSuccess doesn't exist (shouldn't happen) create a small helper
+            window.showPaymentSuccess = function (recipient, amount, note) {
+              if (typeof window.showScreen === "function") {
+                showScreen("paymentSuccessScreen");
+              } else {
+                alert(`₹${amount} sent to ${recipient}`);
+              }
+              addTxnToList({
+                recipient: recipient || "Unknown",
+                amount: amount || "0",
+                note: note || "",
+                txnId: "txn_" + Math.floor(Math.random() * 900000),
+                date: new Date(),
+              });
+            };
+          }
+        })();
+
+        // Accessibility: pressing Enter in send fields triggers the flow (handy for keyboard users)
+        ["recipient", "amount"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+              sendBtn.click();
+            }
+          });
+        });
+      });
+    </script>
+
+    <!-- === BACKEND INTEGRATION FUNCTIONS (replace old placeholders) === -->
+    <script>
+      const API_BASE = "http://localhost:4000"; // backend created above
+      function authHeaders() {
+        const token = localStorage.getItem("token");
+        const headers = { "Content-Type": "application/json" };
+        if (token) headers["Authorization"] = "Bearer " + token;
+        return headers;
+      }
+
+      /* AUTH */
+      async function createUserAccount(userData) {
+        const res = await fetch(`${API_BASE}/api/auth/register`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(userData),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "Register failed");
+        if (data.token) localStorage.setItem("token", data.token);
+        return data;
+      }
+
+      async function loginUser(credentials) {
+        const res = await fetch(`${API_BASE}/api/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(credentials),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "Login failed");
+        if (data.token) localStorage.setItem("token", data.token);
+        return data;
+      }
+
+      function logoutUser() {
+        localStorage.removeItem("token");
+      }
+
+      /* OTP (dev only) */
+      async function sendOTP(mobile) {
+        const res = await fetch(`${API_BASE}/api/auth/send-otp`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mobile }),
+        });
+        return res.json(); // returns {success:true, code:123456}
+      }
+
+      async function verifyOTP(mobile, code) {
+        const res = await fetch(`${API_BASE}/api/auth/verify-otp`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mobile, code }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "OTP failed");
+        return data;
+      }
+
+      /* KYC upload */
+      async function submitKYC(formData) {
+        const token = localStorage.getItem("token");
+        const res = await fetch(`${API_BASE}/api/kyc/submit`, {
+          method: "POST",
+          headers: token ? { Authorization: "Bearer " + token } : {},
+          body: formData,
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "KYC failed");
+        return data;
+      }
+
+      /* Bank validation (dummy) */
+      async function validateBankDetails(bankData) {
+        const res = await fetch(`${API_BASE}/api/banking/validate`, {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify(bankData),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "Bank validation failed");
+        return data;
+      }
+
+      /* Balance */
+      async function checkBalance() {
+        const res = await fetch(`${API_BASE}/api/account/balance`, {
+          method: "GET",
+          headers: authHeaders(),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "Balance failed");
+        return data;
+      }
+
+      /* Transactions */
+      async function getTransactions({ limit = 50, offset = 0 } = {}) {
+        const res = await fetch(
+          `${API_BASE}/api/transactions/history?limit=${limit}&offset=${offset}`,
+          { headers: authHeaders() }
+        );
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "History failed");
+        return data;
+      }
+
+      async function sendMoney(txn) {
+        const res = await fetch(`${API_BASE}/api/transactions/send`, {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify(txn),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "Send failed");
+        return data; // { success:true, transactionId, ... }
+      }
+
+      /* Dev: credit wallet */
+      async function creditWallet(amount) {
+        const res = await fetch(`${API_BASE}/api/account/credit`, {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify({ amount }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "Credit failed");
+        return data;
+      }
+
+      /* Helpers to render */
+      function renderTransactionsIntoDOM(transactions) {
+        const list =
+          document.getElementById("transactionsList") ||
+          document.querySelector("#transactionsScreen .transactions-list") ||
+          document.querySelector("#transactionsScreen .list");
+        if (!list) return;
+        list.innerHTML = "";
+        transactions.forEach((tx) => {
+          const div = document.createElement("div");
+          div.className = "transaction-item";
+          div.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #eee;">
+        <div>
+          <div><strong>₹${tx.amount}</strong> to ${tx.recipient}</div>
+          <div style="font-size:12px;color:#666;">${new Date(
+            tx.createdAt
+          ).toLocaleString()} • ID ${tx.id || ""}</div>
+          ${
+            tx.note
+              ? `<div style="font-size:12px;color:#555;">${tx.note}</div>`
+              : ""
+          }
+        </div>
+      </div>`;
+          list.appendChild(div);
+        });
+      }
+
+      function renderBalanceToDOM(balanceResp) {
+        const el =
+          document.getElementById("balanceAmount") ||
+          document.querySelector("#balanceScreen .balance-amount") ||
+          document.querySelector("#dashboardBalance");
+        if (el) el.textContent = `₹${(balanceResp.balance || 0).toFixed(2)}`;
+      }
+    </script>
+
+    <script>
+      /* FRONTEND BACKEND-WRAPPERS */
+      function authHeaders() {
+        const token = localStorage.getItem("token");
+        const headers = { "Content-Type": "application/json" };
+        if (token) headers["Authorization"] = "Bearer " + token;
+        return headers;
+      }
+
+      async function createUserAccount(userData) {
+        const res = await fetch(`${API_BASE}/api/auth/register`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(userData),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "Register failed");
+        if (data.token) localStorage.setItem("token", data.token);
+        return data;
+      }
+
+      async function loginUser(credentials) {
+        const res = await fetch(`${API_BASE}/api/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(credentials),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "Login failed");
+        if (data.token) localStorage.setItem("token", data.token);
+        return data;
+      }
+
+      async function sendOTP(mobile) {
+        const res = await fetch(`${API_BASE}/api/auth/send-otp`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mobile }),
+        });
+        return res.json();
+      }
+
+      async function submitKYC(formData) {
+        const token = localStorage.getItem("token");
+        const res = await fetch(`${API_BASE}/api/kyc/submit`, {
+          method: "POST",
+          headers: token ? { Authorization: "Bearer " + token } : {},
+          body: formData,
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "KYC failed");
+        return data;
+      }
+
+      async function validateBankDetails(bankData) {
+        const res = await fetch(`${API_BASE}/api/banking/validate`, {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify(bankData),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "Bank validation failed");
+        return data;
+      }
+
+      async function checkBalance() {
+        const res = await fetch(`${API_BASE}/api/account/balance`, {
+          method: "GET",
+          headers: authHeaders(),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "Check balance failed");
+        return data;
+      }
+
+      async function getTransactions({ limit = 50, offset = 0 } = {}) {
+        const res = await fetch(
+          `${API_BASE}/api/transactions/history?limit=${limit}&offset=${offset}`,
+          {
+            method: "GET",
+            headers: authHeaders(),
+          }
+        );
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "Get transactions failed");
+        return data;
+      }
+
+      async function sendMoney(transactionData) {
+        const res = await fetch(`${API_BASE}/api/transactions/send`, {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify(transactionData),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "Send money failed");
+        return data;
+      }
+
+      async function creditWallet(amount) {
+        const res = await fetch(`${API_BASE}/api/account/credit`, {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify({ amount }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "Credit failed");
+        return data;
+      }
+    </script>
+    <script>
+      // registerUser handler (uses createUserAccount wrapper)
+      async function registerUserHandler() {
+        const fullName = document.getElementById("regFullName").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const mobile = document.getElementById("regMobile").value.trim();
+        const password = document.getElementById("regPassword").value;
+
+        if (fullName.length < 2) return alert("Full name required");
+        if (!email.includes("@")) return alert("Invalid email");
+        if (!/^[0-9]{10}$/.test(mobile))
+          return alert("Mobile must be 10 digits");
+        if (password.length < 6)
+          return alert("Password must be at least 6 characters");
+
+        try {
+          const res = await createUserAccount({
+            fullName,
+            email,
+            mobile,
+            password,
+          });
+          alert("Account created");
+          showScreen("dashboardScreen");
+        } catch (err) {
+          alert("Register failed: " + err.message);
+        }
+      }
+      document
+        .getElementById("registerBtn")
+        ?.addEventListener("click", registerUserHandler);
+
+      // loginUser handler
+      async function loginUserHandler() {
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        if (!email.includes("@")) return alert("Invalid email");
+        if (!password) return alert("Password required");
+
+        try {
+          const res = await loginUser({ email, password });
+          alert("Welcome back!");
+          showScreen("dashboardScreen");
+          // refresh balance and transactions after login
+          try {
+            const b = await checkBalance();
+            renderBalanceToDOM(b);
+          } catch (e) {}
+          try {
+            const tx = await getTransactions();
+            renderTransactionsIntoDOM(tx.transactions || []);
+          } catch (e) {}
+        } catch (err) {
+          alert("Login failed: " + err.message);
+        }
+      }
+      document
+        .getElementById("loginBtn")
+        ?.addEventListener("click", loginUserHandler);
+
+      // auto-login on page load if token exists
+      window.addEventListener("DOMContentLoaded", async () => {
+        const token = localStorage.getItem("token");
+        if (token) {
+          try {
+            const meResp = await fetch(`${API_BASE}/api/auth/me`, {
+              headers: { Authorization: "Bearer " + token },
+            });
+            if (meResp.ok) {
+              // logged in — show dashboard
+              showScreen("dashboardScreen");
+              // refresh UI
+              try {
+                const b = await checkBalance();
+                renderBalanceToDOM(b);
+              } catch (e) {}
+              try {
+                const tx = await getTransactions();
+                renderTransactionsIntoDOM(tx.transactions || []);
+              } catch (e) {}
+              return;
+            }
+          } catch (e) {
+            console.warn("Auto-login failed", e);
+            localStorage.removeItem("token");
+          }
+        }
+        // show login screen if not auto-logged-in
+        // choose which screen you prefer as default
+        if (document.getElementById("loginScreen")) showScreen("loginScreen");
+      });
+    </script>
+  </body>
+</html>
